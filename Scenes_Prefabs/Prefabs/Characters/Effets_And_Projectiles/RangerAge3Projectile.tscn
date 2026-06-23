@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cjcj5uivwpx5o"]
+
+[ext_resource type="Script" uid="uid://cs0ovkhs4wh1b" path="res://Scripts/Utility_And_General/Projectiles_And_Effects/RangerAge1ProjectilePhysics.cs" id="1_mvh5f"]
+[ext_resource type="Script" uid="uid://2wil4ju2tc1n" path="res://Scripts/Utility_And_General/Projectiles_And_Effects/RangerAge1Projectile.cs" id="2_cwgjy"]
+[ext_resource type="Texture2D" uid="uid://d03ep8rqhi84v" path="res://Assets/Characters/Ranger/Age_03/Ranger_Age_3_BulletProjectile.png" id="3_mvh5f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhica"]
+size = Vector2(33, 10)
+
+[node name="RangerAge3Projectile" type="RigidBody2D" unique_id=1573646725 node_paths=PackedStringArray("attachedProjectileScript")]
+collision_layer = 16
+collision_mask = 6
+mass = 10.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_mvh5f")
+attachedProjectileScript = NodePath("Node2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=319761350]
+position = Vector2(-6.5, -5)
+shape = SubResource("RectangleShape2D_rhica")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1081061360 node_paths=PackedStringArray("rigidBody", "usedSprite")]
+script = ExtResource("2_cwgjy")
+rigidBody = NodePath("..")
+usedSprite = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1815559959]
+texture = ExtResource("3_mvh5f")
+offset = Vector2(-15, -3)
+
+[connection signal="body_entered" from="." to="Node2D" method="OnCollisionEnter"]
+[connection signal="body_exited" from="." to="Node2D" method="OnCollisionExit"]

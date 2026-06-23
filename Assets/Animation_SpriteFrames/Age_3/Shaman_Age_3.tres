@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dfubgc5mivtjc"]
+
+[ext_resource type="Texture2D" uid="uid://b27a6u3iordrt" path="res://Assets/Characters/Shaman_Age_3/Attack/Shaman_Age_3_Attack01.png" id="1_5rq7i"]
+[ext_resource type="Texture2D" uid="uid://qv0hcvp0oijx" path="res://Assets/Characters/Shaman_Age_3/Attack/Shaman_Age_3_Attack02.png" id="2_hmk8j"]
+[ext_resource type="Texture2D" uid="uid://dig2nejm5ctfg" path="res://Assets/Characters/Shaman_Age_3/Attack/Shaman_Age_3_Attack03.png" id="3_rlkdh"]
+[ext_resource type="Texture2D" uid="uid://us780leetu7e" path="res://Assets/Characters/Shaman_Age_3/Attack/Shaman_Age_3_Attack04.png" id="4_io640"]
+[ext_resource type="Texture2D" uid="uid://dcxu0me6ijtws" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death01.png" id="5_5rq7i"]
+[ext_resource type="Texture2D" uid="uid://botwetkr6strd" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death02.png" id="6_hmk8j"]
+[ext_resource type="Texture2D" uid="uid://cgym48gwu30ge" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death03.png" id="7_rlkdh"]
+[ext_resource type="Texture2D" uid="uid://ckn6mfeqalbdu" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death04.png" id="8_io640"]
+[ext_resource type="Texture2D" uid="uid://nhgxg38jk2d0" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death05.png" id="9_0x188"]
+[ext_resource type="Texture2D" uid="uid://dlu43mqipb4th" path="res://Assets/Characters/Shaman_Age_3/Death/Shaman_Age_3_Death06.png" id="10_xrin2"]
+[ext_resource type="Texture2D" uid="uid://b6w7qiwfs02g" path="res://Assets/Characters/Shaman_Age_3/Idle/Shaman_Age_3_Idle01.png" id="11_rnfad"]
+[ext_resource type="Texture2D" uid="uid://brywby5hud7u6" path="res://Assets/Characters/Shaman_Age_3/Idle/Shaman_Age_3_Idle02.png" id="12_324vo"]
+[ext_resource type="Texture2D" uid="uid://drbpm0qtwo2xf" path="res://Assets/Characters/Shaman_Age_3/Idle/Shaman_Age_3_Idle03.png" id="13_8surk"]
+[ext_resource type="Texture2D" uid="uid://dlijuthijyhrn" path="res://Assets/Characters/Shaman_Age_3/Walk/Shaman_Age_3_Walking01.png" id="14_43f31"]
+[ext_resource type="Texture2D" uid="uid://rvywfievfs5x" path="res://Assets/Characters/Shaman_Age_3/Walk/Shaman_Age_3_Walking02.png" id="15_qsqjy"]
+[ext_resource type="Texture2D" uid="uid://bm6448yffivmo" path="res://Assets/Characters/Shaman_Age_3/Walk/Shaman_Age_3_Walking03.png" id="16_olvdi"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.75,
+"texture": ExtResource("1_5rq7i")
+}, {
+"duration": 0.75,
+"texture": ExtResource("2_hmk8j")
+}, {
+"duration": 0.6,
+"texture": ExtResource("3_rlkdh")
+}, {
+"duration": 0.6,
+"texture": ExtResource("4_io640")
+}],
+"loop": true,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_5rq7i")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_hmk8j")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_rlkdh")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_io640")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_0x188")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_xrin2")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_rnfad")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_324vo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_8surk")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_43f31")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qsqjy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_olvdi")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

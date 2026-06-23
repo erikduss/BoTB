@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://yehvq1hqqhbb"]
+
+[ext_resource type="Texture2D" uid="uid://b8rtvb6hb8gy2" path="res://Assets/Characters/Assassin_Age_3/Attack/Assassin_Age_3-Attack_Frame-1.png" id="1_sl87q"]
+[ext_resource type="Texture2D" uid="uid://ds1bqqi1d0pv7" path="res://Assets/Characters/Assassin_Age_3/Attack/Assassin_Age_3-Attack_Frame-2.png" id="2_8jlwg"]
+[ext_resource type="Texture2D" uid="uid://db2mjb3xmmbnv" path="res://Assets/Characters/Assassin_Age_3/Attack/Assassin_Age_3-Attack_Frame-3.png" id="3_11i8s"]
+[ext_resource type="Texture2D" uid="uid://buybm250cqp4e" path="res://Assets/Characters/Assassin_Age_3/Attack/Assassin_Age_3-Attack_Frame-4.png" id="4_k4tep"]
+[ext_resource type="Texture2D" uid="uid://c7kn4ec3s6lg0" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-1.png" id="5_16w66"]
+[ext_resource type="Texture2D" uid="uid://d1xca6un7ltmv" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-2.png" id="6_1fyra"]
+[ext_resource type="Texture2D" uid="uid://bq1bm0b3y1rj8" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-3.png" id="7_irs34"]
+[ext_resource type="Texture2D" uid="uid://mdviu0mp5c7y" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-4.png" id="8_u2c15"]
+[ext_resource type="Texture2D" uid="uid://c254nr71ksovj" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-5.png" id="9_ah4fk"]
+[ext_resource type="Texture2D" uid="uid://dtvp7mtk6chhf" path="res://Assets/Characters/Assassin_Age_3/Death/Assassin_Age_3-Death_Frame-6.png" id="10_o1q3e"]
+[ext_resource type="Texture2D" uid="uid://cdwvpdj1jhwib" path="res://Assets/Characters/Assassin_Age_3/Idle/Assassin_Age_3-Idle_Frame-1.png" id="11_325pr"]
+[ext_resource type="Texture2D" uid="uid://dkctv7jfuohx0" path="res://Assets/Characters/Assassin_Age_3/Idle/Assassin_Age_3-Idle_Frame-2.png" id="12_jm0aa"]
+[ext_resource type="Texture2D" uid="uid://b084qq101mmyl" path="res://Assets/Characters/Assassin_Age_3/Idle/Assassin_Age_3-Idle_Frame-3.png" id="13_xkgfe"]
+[ext_resource type="Texture2D" uid="uid://bfljdb52ty645" path="res://Assets/Characters/Assassin_Age_3/Walk/Assassin_Age_3-Walk_Frame-1.png" id="14_46ibw"]
+[ext_resource type="Texture2D" uid="uid://tmm6utgkaqee" path="res://Assets/Characters/Assassin_Age_3/Walk/Assassin_Age_3-Walk_Frame-2.png" id="15_7b8h2"]
+[ext_resource type="Texture2D" uid="uid://1ltwv54rbohh" path="res://Assets/Characters/Assassin_Age_3/Walk/Assassin_Age_3-Walk_Frame-3.png" id="16_me6d0"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.75,
+"texture": ExtResource("1_sl87q")
+}, {
+"duration": 0.75,
+"texture": ExtResource("2_8jlwg")
+}, {
+"duration": 0.75,
+"texture": ExtResource("3_11i8s")
+}, {
+"duration": 0.75,
+"texture": ExtResource("4_k4tep")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_16w66")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_1fyra")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_irs34")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_u2c15")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_ah4fk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_o1q3e")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_325pr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_jm0aa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xkgfe")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_46ibw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_7b8h2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_me6d0")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

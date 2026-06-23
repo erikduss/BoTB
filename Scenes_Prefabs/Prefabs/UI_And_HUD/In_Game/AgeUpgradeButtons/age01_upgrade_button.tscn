@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b8bxjggric8q3"]
+[gd_scene format=3 uid="uid://b8bxjggric8q3"]
 
 [ext_resource type="Texture2D" uid="uid://b4m2i7fhajl2x" path="res://Assets/UI/Ingame_UI/Age_Upgrade_Buttons/Age01Upgrade_Default_button.png" id="1_044jc"]
 [ext_resource type="Texture2D" uid="uid://cug33b0okulke" path="res://Assets/UI/Ingame_UI/Age_Upgrade_Buttons/Age01Upgrade_Hover_button.png" id="2_05wng"]
@@ -23,7 +23,7 @@ font_color = Color(0, 0, 0, 1)
 font_size = 18
 font_color = Color(0, 0, 0, 1)
 
-[node name="Age01UpgradeButton" type="TextureButton"]
+[node name="Age01UpgradeButton" type="TextureButton" unique_id=1481606992 node_paths=PackedStringArray("upgradeCostLabel")]
 offset_right = 192.0
 offset_bottom = 192.0
 texture_normal = ExtResource("1_044jc")
@@ -32,8 +32,9 @@ texture_click_mask = ExtResource("3_tka4x")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("4_02ldh")
+upgradeCostLabel = NodePath("AgeUpgradeInfo/AgeUpCostInfo/AgeUpCost")
 
-[node name="AgeUpgradeInfo" type="TextureRect" parent="."]
+[node name="AgeUpgradeInfo" type="TextureRect" parent="." unique_id=1140515573]
 visible = false
 z_index = -1
 layout_mode = 0
@@ -45,9 +46,9 @@ pivot_offset = Vector2(128, 0)
 mouse_filter = 2
 texture = ExtResource("5_hwocq")
 
-[node name="AgeUpText" type="Label" parent="AgeUpgradeInfo"]
+[node name="AgeUpText" type="Label" parent="AgeUpgradeInfo" unique_id=547285434]
 custom_minimum_size = Vector2(420, 150)
-layout_mode = 2
+layout_mode = 0
 offset_left = 22.0
 offset_top = 24.0
 offset_right = 442.0
@@ -58,17 +59,16 @@ label_settings = SubResource("LabelSettings_jcxrx")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AgeUpCostInfo" type="Control" parent="AgeUpgradeInfo"]
-layout_mode = 2
+[node name="AgeUpCostInfo" type="Control" parent="AgeUpgradeInfo" unique_id=1402510499]
 anchors_preset = 0
 offset_left = 25.0
 offset_top = 110.0
 offset_right = 225.0
 offset_bottom = 140.0
 
-[node name="TextureRect" type="TextureRect" parent="AgeUpgradeInfo/AgeUpCostInfo"]
+[node name="TextureRect" type="TextureRect" parent="AgeUpgradeInfo/AgeUpCostInfo" unique_id=110260707]
 custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
+layout_mode = 0
 offset_left = 60.0
 offset_right = 90.0
 offset_bottom = 30.0
@@ -76,8 +76,8 @@ texture = ExtResource("6_cvnfc")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AgeUpCost" type="Label" parent="AgeUpgradeInfo/AgeUpCostInfo"]
-layout_mode = 2
+[node name="AgeUpCost" type="Label" parent="AgeUpgradeInfo/AgeUpCostInfo" unique_id=1073313509]
+layout_mode = 0
 offset_left = 90.0
 offset_right = 136.0
 offset_bottom = 28.0
@@ -85,7 +85,7 @@ scale = Vector2(0.5, 0.5)
 text = "250"
 label_settings = SubResource("LabelSettings_l0gp8")
 
-[node name="BoxContainer" type="BoxContainer" parent="AgeUpgradeInfo"]
+[node name="BoxContainer" type="BoxContainer" parent="AgeUpgradeInfo" unique_id=1791748662]
 custom_minimum_size = Vector2(410, 0)
 layout_mode = 0
 offset_left = 25.0
@@ -94,7 +94,7 @@ offset_right = 435.0
 offset_bottom = 460.0
 scale = Vector2(0.5, 0.5)
 
-[node name="AgeUpDescription" type="Label" parent="AgeUpgradeInfo/BoxContainer"]
+[node name="AgeUpDescription" type="Label" parent="AgeUpgradeInfo/BoxContainer" unique_id=1826829422]
 custom_minimum_size = Vector2(410, 225)
 layout_mode = 2
 text = "AGE_UP_DESCRIPTION"
@@ -102,10 +102,10 @@ label_settings = SubResource("LabelSettings_mkrm2")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="AgeUpDescription2" type="Label" parent="AgeUpgradeInfo"]
+[node name="AgeUpDescription2" type="Label" parent="AgeUpgradeInfo" unique_id=1152764424]
 visible = false
 custom_minimum_size = Vector2(410, 100)
-layout_mode = 2
+layout_mode = 0
 offset_left = 23.0
 offset_top = 25.0
 offset_right = 433.0

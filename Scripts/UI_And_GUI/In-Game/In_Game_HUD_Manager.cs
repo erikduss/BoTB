@@ -15,6 +15,7 @@ namespace Erikduss
 
         public TextureProgressBar abilityCooldownBar;
 		private AgeAbilityInfoToggler abilityCooldownBarScript;
+        private AgeUpInfoToggler ageUpScript;
 
 		private List<PackedScene> availableUnitsBuyButtons = new List<PackedScene>();
 
@@ -33,7 +34,7 @@ namespace Erikduss
         [Export] private Control ageUpControlParent;
         [Export] private Control ageAbilityControlParent;
 
-        private Control currentlyActiveAgeUpControl = null;
+        public Control currentlyActiveAgeUpControl = null; //we need to access this to reduce the cost of the upgrade.
         private Control currentlyActiveAgeAbilityControl = null;
         private Control currentlySelectedControl = null;
 
@@ -79,6 +80,8 @@ namespace Erikduss
         public PackedScene healBasePowerUpButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/PowerUpButtons/HealBase_powerup_button.tscn");
 
         public PackedScene age2AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
+        public PackedScene age3AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
+        public PackedScene age4AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
         public PackedScene age2AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
 
         // Called when the node enters the scene tree for the first time.
@@ -238,6 +241,22 @@ namespace Erikduss
 		}
 
         #endregion
+
+        public void UpdatePlayerAgeUpCost()
+        {
+            if (ageUpScript == null)
+            {
+                if (currentlyActiveAgeUpControl == null) currentlyActiveAgeUpControl = ageUpControl;
+                ageUpScript = currentlyActiveAgeUpControl.GetNode<AgeUpInfoToggler>(currentlyActiveAgeUpControl.GetPath());
+            }
+
+            if(ageUpScript != null)
+            {
+                BasePlayer localPlayer = GameManager.Instance.GetLocalClientPlayerScript();
+
+                ageUpScript.upgradeCostLabel.Text = localPlayer.playerCurrentAgeUpCost.ToString();
+            }
+        }
 
         public void UpdatePlayerAbilityCooldownBar(int secondsLeftOnCooldown)
         {
@@ -627,14 +646,34 @@ namespace Erikduss
             pauseButtonControl.FocusNeighborRight = currentUnitsInShop[0].GetPath();
         }
 
-        public void SetAgeUpButtonToNewAge()
+        public void SetAgeUpButtonToNewAge(Ages newAge)
         {
             ageUpControl.QueueFree();
 
-            Control newageUpControl = (Control)age2AgeUpPrefab.Instantiate();
+            Control newageUpControl;
+
+            switch (newAge)
+            {
+                case Ages.AGE_02:
+                    newageUpControl = (Control)age2AgeUpPrefab.Instantiate();
+                    break;
+                case Ages.AGE_03:
+                    newageUpControl = (Control)age3AgeUpPrefab.Instantiate();
+                    break; 
+                case Ages.AGE_04:
+                    newageUpControl = (Control)age4AgeUpPrefab.Instantiate();
+                    break;
+                default:
+                    newageUpControl = null;
+                    break;
+            }
+
+            if (newageUpControl == null) return;
+
             ageUpControlParent.AddChild(newageUpControl);
 
             currentlyActiveAgeUpControl = newageUpControl;
+            ageUpScript = newageUpControl.GetNode<AgeUpInfoToggler>(newageUpControl.GetPath()); ;
 
             //also set the ability
             ageAbilityControl.QueueFree();

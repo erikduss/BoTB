@@ -176,6 +176,12 @@ namespace Erikduss
             UpdateBaseHealthbarAndSprite();
         }
 
+        public void IncreaseMaxHealth(int amount)
+        {
+            maxHealth += amount;
+            HealDamage(amount);
+        }
+
         public void HealDamage(int healAmount)
         {
             //we dont have a way to heal the homebase yet

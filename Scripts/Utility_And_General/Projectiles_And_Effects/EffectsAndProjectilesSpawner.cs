@@ -16,6 +16,7 @@ namespace Erikduss
         public PackedScene warriorAttackVisualEffect = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/SimpleSoldierShockwave.tscn");
 
         public PackedScene rangerAge1Projectile = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/RangerAge1Projectile.tscn");
+        public PackedScene rangerAge3Projectile = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/RangerAge3Projectile.tscn");
 
         public PackedScene assassinBleedingEffect = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/AssassinBleedingEffect.tscn");
 
@@ -150,7 +151,20 @@ namespace Erikduss
         {
             RangerAge1ProjectilePhysics instantiatedProjectile;
 
-            instantiatedProjectile = (RangerAge1ProjectilePhysics)rangerAge1Projectile.Instantiate();
+            
+
+            switch (unitOwner.unitCreatedAge)
+            {
+                case Enums.Ages.AGE_03:
+                        instantiatedProjectile = (RangerAge1ProjectilePhysics)rangerAge3Projectile.Instantiate();
+                    break;
+                case Enums.Ages.AGE_04:
+                        instantiatedProjectile = (RangerAge1ProjectilePhysics)rangerAge3Projectile.Instantiate();
+                    break;
+                default:
+                        instantiatedProjectile = (RangerAge1ProjectilePhysics)rangerAge1Projectile.Instantiate();
+                    break;
+            }
 
             int owner = unitOwner.characterOwner == Enums.TeamOwner.TEAM_01 ? 1 : 2;
 
@@ -161,19 +175,6 @@ namespace Erikduss
                 otherClientID = MultiplayerManager.Instance.playersInLobby.Where(a => a != GDSync.GetHost()).First();
                 GDSync.CallFuncOn(otherClientID, new Callable(this, "SpawnClientRangerProjectile"), [owner, unitOwner.GlobalPosition, unitOwner.GetInstanceId()]);
             }
-
-            /*
-            if (GameManager.Instance.isMultiplayerMatch)
-            {
-                //we only instantiate through the host, due to it being synced either way.
-                instantiatedProjectile = (RangerAge1ProjectilePhysics)GDSync.MultiplayerInstantiate(rangerAge1Projectile, this);
-                GDSync.SetGDSyncOwner(instantiatedProjectile, GDSync.GetClientID());
-            }
-            else
-            {
-                instantiatedProjectile = (RangerAge1ProjectilePhysics)rangerAge1Projectile.Instantiate();
-            }
-            */
 
             instantiatedProjectile.attachedProjectileScript.projectileOwner = unitOwner.characterOwner;
             instantiatedProjectile.attachedProjectileScript.SetNewOwner(unitOwner.characterOwner);
@@ -422,6 +423,11 @@ namespace Erikduss
                 }
 
                 lastUsedVisualEffectID++;
+
+                //we also heal the home base for each unit healed.
+                HomeBaseManager homeBase = unitOwner.characterOwner == Enums.TeamOwner.TEAM_01 ? GameManager.Instance.team01HomeBase : GameManager.Instance.team02HomeBase;
+
+                homeBase.HealDamage(GameSettingsLoader.Instance.healingAmountPerUnitHealed);
             }
 
             processingHealingEffects = false;

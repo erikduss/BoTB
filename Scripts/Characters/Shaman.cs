@@ -84,5 +84,19 @@ namespace Erikduss
 
             GameManager.Instance.inGameHUDManager.UpdatePlayerAbilityEmpowerAmount(characterOwner);
         }
+
+        public override void DealDamage()
+        {
+            base.DealDamage();
+
+            if (characterOwner == Enums.TeamOwner.TEAM_01)
+            {
+                GameManager.Instance.player01Script.playerAbilityCurrentCooldown -= 3;
+            }
+            else
+            {
+                GameManager.Instance.player02Script.playerAbilityCurrentCooldown -= 3;
+            }
+        }
     }
 }

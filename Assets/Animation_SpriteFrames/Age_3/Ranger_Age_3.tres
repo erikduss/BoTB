@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b8dc8g5ulfi6a"]
+
+[ext_resource type="Texture2D" uid="uid://jf7035l3bsqx" path="res://Assets/Characters/Ranger/Age_03/Attack/Ranger_Age_3_Attack01.png" id="1_qwrqd"]
+[ext_resource type="Texture2D" uid="uid://dhvka8fueb1pi" path="res://Assets/Characters/Ranger/Age_03/Attack/Ranger_Age_3_Attack02.png" id="2_50l7g"]
+[ext_resource type="Texture2D" uid="uid://dsp4x00jmhge8" path="res://Assets/Characters/Ranger/Age_03/Attack/Ranger_Age_3_Attack03.png" id="3_vyxtm"]
+[ext_resource type="Texture2D" uid="uid://bs57t7eciqv32" path="res://Assets/Characters/Ranger/Age_03/Attack/Ranger_Age_3_Attack04.png" id="4_omfu4"]
+[ext_resource type="Texture2D" uid="uid://bhdevpfnnpot7" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death01.png" id="5_wp0uk"]
+[ext_resource type="Texture2D" uid="uid://dfr1axby7ps" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death02.png" id="6_0jb6p"]
+[ext_resource type="Texture2D" uid="uid://bcjlb7byts8ko" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death03.png" id="7_68ixg"]
+[ext_resource type="Texture2D" uid="uid://bhuek88fokcpx" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death04.png" id="8_ia0w0"]
+[ext_resource type="Texture2D" uid="uid://cpfto0g1p1kda" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death05.png" id="9_ctwr2"]
+[ext_resource type="Texture2D" uid="uid://c4edio734af1y" path="res://Assets/Characters/Ranger/Age_03/Death/Ranger_Age_3_Death06.png" id="10_edcwd"]
+[ext_resource type="Texture2D" uid="uid://b8o0gx4mblc2l" path="res://Assets/Characters/Ranger/Age_03/Idle/Ranger_Age_3_Idle01.png" id="11_yv54y"]
+[ext_resource type="Texture2D" uid="uid://bavxs1t8y6g8j" path="res://Assets/Characters/Ranger/Age_03/Idle/Ranger_Age_3_Idle02.png" id="12_aw3t3"]
+[ext_resource type="Texture2D" uid="uid://vh1xql61sasb" path="res://Assets/Characters/Ranger/Age_03/Idle/Ranger_Age_3_Idle03.png" id="13_n1may"]
+[ext_resource type="Texture2D" uid="uid://bxrvkk1opxtxq" path="res://Assets/Characters/Ranger/Age_03/Walk/Ranger_Age_3_Walking01.png" id="14_y4fw8"]
+[ext_resource type="Texture2D" uid="uid://drb3oy5i8u43l" path="res://Assets/Characters/Ranger/Age_03/Walk/Ranger_Age_3_Walking02.png" id="15_5l726"]
+[ext_resource type="Texture2D" uid="uid://67eqrh2o71de" path="res://Assets/Characters/Ranger/Age_03/Walk/Ranger_Age_3_Walking03.png" id="16_eaa0g"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_qwrqd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_50l7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vyxtm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_omfu4")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_wp0uk")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_0jb6p")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_68ixg")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_ia0w0")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_ctwr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_edcwd")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_yv54y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_aw3t3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_n1may")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_y4fw8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_5l726")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_eaa0g")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

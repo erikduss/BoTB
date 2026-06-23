@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bst7bu06n8kxy"]
+
+[ext_resource type="Texture2D" uid="uid://v53h1ck2lv2i" path="res://Assets/Characters/Enforcer _Age_3/Attack/Enforcer_Age_3-Attack_Frame-1.png" id="1_k6r7b"]
+[ext_resource type="Texture2D" uid="uid://bdyyuoay0nr6m" path="res://Assets/Characters/Enforcer _Age_3/Attack/Enforcer_Age_3-Attack_Frame-2.png" id="2_p1jmj"]
+[ext_resource type="Texture2D" uid="uid://ouv2l4vxjjvn" path="res://Assets/Characters/Enforcer _Age_3/Attack/Enforcer_Age_3-Attack_Frame-3.png" id="3_cv42w"]
+[ext_resource type="Texture2D" uid="uid://dstpw4hu8ipxk" path="res://Assets/Characters/Enforcer _Age_3/Attack/Enforcer_Age_3-Attack_Frame-4.png" id="4_ggsv7"]
+[ext_resource type="Texture2D" uid="uid://dl0g1hxduied0" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-1.png" id="5_k6r7b"]
+[ext_resource type="Texture2D" uid="uid://dmpm3qlfkmjp2" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-2.png" id="6_p1jmj"]
+[ext_resource type="Texture2D" uid="uid://dblggdk14jxf6" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-3.png" id="7_cv42w"]
+[ext_resource type="Texture2D" uid="uid://3tycm8n0xy38" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-4.png" id="8_ggsv7"]
+[ext_resource type="Texture2D" uid="uid://b4dj8mtqfe4kr" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-5.png" id="9_r48rj"]
+[ext_resource type="Texture2D" uid="uid://btruo7k5lh78o" path="res://Assets/Characters/Enforcer _Age_3/Death/Enforcer_Age_3-Death_Frame-6.png" id="10_0mwn3"]
+[ext_resource type="Texture2D" uid="uid://cysrp0bxj3iwa" path="res://Assets/Characters/Enforcer _Age_3/Idle/Enforcer_Age_3-Idle_Frame-1.png" id="11_b8tbp"]
+[ext_resource type="Texture2D" uid="uid://b4678xstu1est" path="res://Assets/Characters/Enforcer _Age_3/Idle/Enforcer_Age_3-Idle_Frame-2.png" id="12_ruhj5"]
+[ext_resource type="Texture2D" uid="uid://7wcsdqgt3s5v" path="res://Assets/Characters/Enforcer _Age_3/Idle/Enforcer_Age_3-Idle_Frame-3.png" id="13_wd1id"]
+[ext_resource type="Texture2D" uid="uid://diukrh5vtlsel" path="res://Assets/Characters/Enforcer _Age_3/Walk/Enforcer_Age_3-Walk_Frame-1.png" id="14_0xw7a"]
+[ext_resource type="Texture2D" uid="uid://d0rlygu7dyiwo" path="res://Assets/Characters/Enforcer _Age_3/Walk/Enforcer_Age_3-Walk_Frame-2.png" id="15_pnu6e"]
+[ext_resource type="Texture2D" uid="uid://bu7cortk5danj" path="res://Assets/Characters/Enforcer _Age_3/Walk/Enforcer_Age_3-Walk_Frame-3.png" id="16_eyw0v"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.75,
+"texture": ExtResource("1_k6r7b")
+}, {
+"duration": 0.75,
+"texture": ExtResource("2_p1jmj")
+}, {
+"duration": 0.75,
+"texture": ExtResource("3_cv42w")
+}, {
+"duration": 0.75,
+"texture": ExtResource("4_ggsv7")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_k6r7b")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_p1jmj")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_cv42w")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_ggsv7")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_r48rj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0mwn3")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_b8tbp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_ruhj5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_wd1id")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_0xw7a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_pnu6e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_eyw0v")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

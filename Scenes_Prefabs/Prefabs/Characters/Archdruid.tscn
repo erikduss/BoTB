@@ -4,8 +4,10 @@
 [ext_resource type="SpriteFrames" uid="uid://dvdcm27bg3fhv" path="res://Assets/Animation_SpriteFrames/Age_1/Archdruid.tres" id="2_0sdww"]
 [ext_resource type="SpriteFrames" uid="uid://c45m8u8gsn3xe" path="res://Assets/Animation_SpriteFrames/Age_1/Archdruid_Transformed.tres" id="3_4veot"]
 [ext_resource type="SpriteFrames" uid="uid://cciowkwkcmctn" path="res://Assets/Animation_SpriteFrames/Age_2/Archdruid_Transformed_Age_2.tres" id="4_0sdww"]
+[ext_resource type="SpriteFrames" uid="uid://bx7ftsykjd0f8" path="res://Assets/Animation_SpriteFrames/Age_3/Archdruid_Transformed_Age_3.tres" id="4_l86du"]
 [ext_resource type="SpriteFrames" uid="uid://bjtv3qbkynq3j" path="res://Assets/Animation_SpriteFrames/Age_2/Archdruid_Age_2.tres" id="5_4veot"]
 [ext_resource type="Script" uid="uid://ddv3pb3w5c16j" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="6_4veot"]
+[ext_resource type="SpriteFrames" uid="uid://bkav0jyr23014" path="res://Assets/Animation_SpriteFrames/Age_3/Archdruid_Age_3.tres" id="7_d2c2h"]
 [ext_resource type="Script" uid="uid://ypoyj5jbe2km" path="res://Scripts/Characters/StateMachine/IdleState.cs" id="25_iivj8"]
 [ext_resource type="Script" uid="uid://bt5bi7vemca8" path="res://Scripts/Characters/StateMachine/WalkingState.cs" id="26_bs43b"]
 [ext_resource type="Script" uid="uid://erv5snpa11ax" path="res://Scripts/Characters/StateMachine/AttackState.cs" id="27_28tm7"]
@@ -17,8 +19,8 @@ size = Vector2(41, 39)
 collision_layer = 2
 collision_mask = 103
 script = ExtResource("1_c5lht")
-transformedAnimatedSpriteFramesAgeBased = [ExtResource("3_4veot"), ExtResource("4_0sdww")]
-animatedSpriteFramesAgeBased = [ExtResource("2_0sdww"), ExtResource("5_4veot")]
+transformedAnimatedSpriteFramesAgeBased = [ExtResource("3_4veot"), ExtResource("4_0sdww"), ExtResource("4_l86du")]
+animatedSpriteFramesAgeBased = [ExtResource("2_0sdww"), ExtResource("5_4veot"), ExtResource("7_d2c2h")]
 initialStartingState = NodePath("StateMachine_States/IdleState")
 
 [node name="AnimationController" type="AnimatedSprite2D" parent="." unique_id=851793133]

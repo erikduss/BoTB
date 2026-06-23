@@ -16,7 +16,9 @@ namespace Erikduss
 
         public int playerCurrentAmountOfPowerUpsOwed { get; set; }
 
-		public bool hasUnlockedPowerUpCurrently { get; set; }
+        public int playerCurrentAgeUpCost { get; set; }
+
+        public bool hasUnlockedPowerUpCurrently { get; set; }
 
         public HomeBaseManager playerBase { get; set; }
 

@@ -1,0 +1,110 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://47wu4erp2fbq"]
+
+[ext_resource type="Texture2D" uid="uid://db8hsmor4gc0y" path="res://Assets/Characters/Battlemage_Age_3/Alternative_Attack/Battlemage_Age_3_AlternativeAttack01.png" id="1_wvyyy"]
+[ext_resource type="Texture2D" uid="uid://f6m24nv7txlp" path="res://Assets/Characters/Battlemage_Age_3/Alternative_Attack/Battlemage_Age_3_AlternativeAttack02.png" id="2_o4wp5"]
+[ext_resource type="Texture2D" uid="uid://dbujb65jriqba" path="res://Assets/Characters/Battlemage_Age_3/Alternative_Attack/Battlemage_Age_3_AlternativeAttack03.png" id="3_qj1lg"]
+[ext_resource type="Texture2D" uid="uid://clpguo0fgmrg2" path="res://Assets/Characters/Battlemage_Age_3/Alternative_Attack/Battlemage_Age_3_AlternativeAttack04.png" id="4_w3x5p"]
+[ext_resource type="Texture2D" uid="uid://bprrw7jt006la" path="res://Assets/Characters/Battlemage_Age_3/Attack/Battlemage_Age_3_Attack01.png" id="5_pe3fg"]
+[ext_resource type="Texture2D" uid="uid://5bylaq3ascl8" path="res://Assets/Characters/Battlemage_Age_3/Attack/Battlemage_Age_3_Attack02.png" id="6_ja84a"]
+[ext_resource type="Texture2D" uid="uid://pgs7v1jy723t" path="res://Assets/Characters/Battlemage_Age_3/Attack/Battlemage_Age_3_Attack03.png" id="7_nf50y"]
+[ext_resource type="Texture2D" uid="uid://qsfk0dpa8bwa" path="res://Assets/Characters/Battlemage_Age_3/Attack/Battlemage_Age_3_Attack04.png" id="8_rvs6e"]
+[ext_resource type="Texture2D" uid="uid://bg4jb1itc2evs" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death01.png" id="9_0e5c7"]
+[ext_resource type="Texture2D" uid="uid://dd8qfywdks58h" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death02.png" id="10_v0o2l"]
+[ext_resource type="Texture2D" uid="uid://b7flq1y4go4r3" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death03.png" id="11_v4m6h"]
+[ext_resource type="Texture2D" uid="uid://c61y5awioycx7" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death04.png" id="12_dng7e"]
+[ext_resource type="Texture2D" uid="uid://ciy1a5dj5thnb" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death05.png" id="13_uplny"]
+[ext_resource type="Texture2D" uid="uid://brt6te8fvcn4o" path="res://Assets/Characters/Battlemage_Age_3/Death/Battlemage_Age_3_Death06.png" id="14_abvpf"]
+[ext_resource type="Texture2D" uid="uid://buaffuadkdup4" path="res://Assets/Characters/Battlemage_Age_3/Idle/Battlemage_Age_3_Idle01.png" id="15_psdfd"]
+[ext_resource type="Texture2D" uid="uid://bdeqq0ifi7cum" path="res://Assets/Characters/Battlemage_Age_3/Idle/Battlemage_Age_3_Idle02.png" id="16_o3vct"]
+[ext_resource type="Texture2D" uid="uid://dc14jr2owd658" path="res://Assets/Characters/Battlemage_Age_3/Idle/Battlemage_Age_3_Idle03.png" id="17_m7kxp"]
+[ext_resource type="Texture2D" uid="uid://ck8k35knfotxc" path="res://Assets/Characters/Battlemage_Age_3/Walk/Battlemage_Age_3_Walking01.png" id="18_ky8s4"]
+[ext_resource type="Texture2D" uid="uid://clao4ybcqw0vd" path="res://Assets/Characters/Battlemage_Age_3/Walk/Battlemage_Age_3_Walking02.png" id="19_jb4i0"]
+[ext_resource type="Texture2D" uid="uid://bu6r4rm8pky2u" path="res://Assets/Characters/Battlemage_Age_3/Walk/Battlemage_Age_3_Walking03.png" id="20_e2lyc"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wvyyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o4wp5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_qj1lg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w3x5p")
+}],
+"loop": false,
+"name": &"Alternative_Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_pe3fg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ja84a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nf50y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rvs6e")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("9_0e5c7")
+}, {
+"duration": 0.5,
+"texture": ExtResource("10_v0o2l")
+}, {
+"duration": 0.7,
+"texture": ExtResource("11_v4m6h")
+}, {
+"duration": 0.7,
+"texture": ExtResource("12_dng7e")
+}, {
+"duration": 0.7,
+"texture": ExtResource("13_uplny")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_abvpf")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_psdfd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_o3vct")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_m7kxp")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("18_ky8s4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_jb4i0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_e2lyc")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

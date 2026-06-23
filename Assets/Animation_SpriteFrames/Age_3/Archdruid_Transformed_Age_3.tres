@@ -1,0 +1,139 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bx7ftsykjd0f8"]
+
+[ext_resource type="Texture2D" uid="uid://c5y1jloso786r" path="res://Assets/Characters/Archdruid_Age_3/Alternative_Attack/Archdruid_Transformed_Age_3_AlternativeAttack01.png" id="1_j5pvf"]
+[ext_resource type="Texture2D" uid="uid://b3nyfikhkqnxm" path="res://Assets/Characters/Archdruid_Age_3/Alternative_Attack/Archdruid_Transformed_Age_3_AlternativeAttack02.png" id="2_3lk2c"]
+[ext_resource type="Texture2D" uid="uid://inmgmnfkniyj" path="res://Assets/Characters/Archdruid_Age_3/Alternative_Attack/Archdruid_Transformed_Age_3_AlternativeAttack03.png" id="3_3ueun"]
+[ext_resource type="Texture2D" uid="uid://cklkfgxvq378o" path="res://Assets/Characters/Archdruid_Age_3/Alternative_Attack/Archdruid_Transformed_Age_3_AlternativeAttack04.png" id="4_1tubx"]
+[ext_resource type="Texture2D" uid="uid://n2ojwiwsd3js" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack01.png" id="5_tfuxk"]
+[ext_resource type="Texture2D" uid="uid://dxg1r0ep4ai0r" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack02.png" id="6_30ymp"]
+[ext_resource type="Texture2D" uid="uid://cmb7mbnr0bm75" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack03.png" id="7_msp2c"]
+[ext_resource type="Texture2D" uid="uid://18awo3v0rseq" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack04.png" id="8_xu6dq"]
+[ext_resource type="Texture2D" uid="uid://gquido3m7yrb" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack05.png" id="9_r5a7s"]
+[ext_resource type="Texture2D" uid="uid://dkyuc8oiukdxo" path="res://Assets/Characters/Archdruid_Age_3/Attack/Archdruid_Transformed_Age_3_Attack06.png" id="10_jlykd"]
+[ext_resource type="Texture2D" uid="uid://b7lbejexjo8te" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death01.png" id="11_q2iko"]
+[ext_resource type="Texture2D" uid="uid://cc81to2xvfqv" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death02.png" id="12_3m8pe"]
+[ext_resource type="Texture2D" uid="uid://d20yl768ettbc" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death03.png" id="13_17tuk"]
+[ext_resource type="Texture2D" uid="uid://cxl4a451tsre3" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death04.png" id="14_8wtfo"]
+[ext_resource type="Texture2D" uid="uid://ofjf7hbw7cc6" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death05.png" id="15_x2osj"]
+[ext_resource type="Texture2D" uid="uid://qvx0l2s8pq72" path="res://Assets/Characters/Archdruid_Age_3/Death/Archdruid_Transformed_Age_3_Death06.png" id="16_ufdy4"]
+[ext_resource type="Texture2D" uid="uid://dps1hypxhep5d" path="res://Assets/Characters/Archdruid_Age_3/Idle/Archdruid_Transformed_Age_3_Idle01.png" id="17_fqfok"]
+[ext_resource type="Texture2D" uid="uid://c7jcthdhcyv26" path="res://Assets/Characters/Archdruid_Age_3/Idle/Archdruid_Transformed_Age_3_Idle02.png" id="18_ciwov"]
+[ext_resource type="Texture2D" uid="uid://blb6ah0v3g53x" path="res://Assets/Characters/Archdruid_Age_3/Idle/Archdruid_Transformed_Age_3_Idle03.png" id="19_gkaxl"]
+[ext_resource type="Texture2D" uid="uid://cgrnwaict4sx4" path="res://Assets/Characters/Archdruid_Age_3/Transform/Archdruid_Age_3_Transform04.png" id="20_tf0f7"]
+[ext_resource type="Texture2D" uid="uid://dqqvm3wcvu7xv" path="res://Assets/Characters/Archdruid_Age_3/Transform/Archdruid_Age_3_Transform03.png" id="21_j7ct8"]
+[ext_resource type="Texture2D" uid="uid://d2e0pjad7pdh5" path="res://Assets/Characters/Archdruid_Age_3/Transform/Archdruid_Age_3_Transform02.png" id="22_xpuyf"]
+[ext_resource type="Texture2D" uid="uid://vcus6umelhxe" path="res://Assets/Characters/Archdruid_Age_3/Transform/Archdruid_Age_3_Transform01.png" id="23_2skyn"]
+[ext_resource type="Texture2D" uid="uid://dtuxddwlaj0lr" path="res://Assets/Characters/Archdruid_Age_3/Walk/Archdruid_Transformed_Age_3_Walking01.png" id="24_mo4he"]
+[ext_resource type="Texture2D" uid="uid://di8aprnnqdqiy" path="res://Assets/Characters/Archdruid_Age_3/Walk/Archdruid_Transformed_Age_3_Walking02.png" id="25_0bnqi"]
+[ext_resource type="Texture2D" uid="uid://cgm4h2so2kx0w" path="res://Assets/Characters/Archdruid_Age_3/Walk/Archdruid_Transformed_Age_3_Walking03.png" id="26_qu21g"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.2,
+"texture": ExtResource("1_j5pvf")
+}, {
+"duration": 0.33,
+"texture": ExtResource("2_3lk2c")
+}, {
+"duration": 1.2,
+"texture": ExtResource("3_3ueun")
+}, {
+"duration": 0.75,
+"texture": ExtResource("4_1tubx")
+}],
+"loop": false,
+"name": &"Alternative_Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.33,
+"texture": ExtResource("5_tfuxk")
+}, {
+"duration": 0.33,
+"texture": ExtResource("6_30ymp")
+}, {
+"duration": 0.33,
+"texture": ExtResource("7_msp2c")
+}, {
+"duration": 0.33,
+"texture": ExtResource("8_xu6dq")
+}, {
+"duration": 0.33,
+"texture": ExtResource("9_r5a7s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_jlykd")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("11_q2iko")
+}, {
+"duration": 0.5,
+"texture": ExtResource("12_3m8pe")
+}, {
+"duration": 0.7,
+"texture": ExtResource("13_17tuk")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_8wtfo")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_x2osj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ufdy4")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("17_fqfok")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_ciwov")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_gkaxl")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_tf0f7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_j7ct8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_xpuyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_2skyn")
+}],
+"loop": false,
+"name": &"Transform_Back",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("24_mo4he")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_0bnqi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_qu21g")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

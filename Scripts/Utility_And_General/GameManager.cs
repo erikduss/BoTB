@@ -189,6 +189,7 @@ namespace Erikduss
                 player01Script.playerCurrentPowerUpProgressAmount = 0;
                 player01Script.playerCurrentPowerUpRerollsAmount = 0;
                 player01Script.playerCurrentAmountOfPowerUpsOwed = 0;
+                player01Script.playerCurrentAgeUpCost = GameSettingsLoader.age1UpgradeToAge2Cost;
                 player01Script.hasUnlockedPowerUpCurrently = false;
                 player01Script.playerTeam = TeamOwner.TEAM_01;
 
@@ -197,11 +198,9 @@ namespace Erikduss
                 player02Script.playerCurrentPowerUpProgressAmount = 0;
                 player02Script.playerCurrentPowerUpRerollsAmount = 0;
                 player02Script.playerCurrentAmountOfPowerUpsOwed = 0;
+                player02Script.playerCurrentAgeUpCost = GameSettingsLoader.age1UpgradeToAge2Cost;
                 player02Script.hasUnlockedPowerUpCurrently = false;
                 player02Script.playerTeam = TeamOwner.TEAM_02;
-
-                GD.Print("P1 has: " + player01Script.playerAbilityCurrentCooldown);
-                GD.Print("P2 has: " + player02Script.playerAbilityCurrentCooldown);
 
                 if (isMultiplayerMatch)
                 {
@@ -209,6 +208,8 @@ namespace Erikduss
                     player02Script.SyncCurrency();
                 }
             }
+
+            inGameHUDManager.UpdatePlayerAgeUpCost();
 
             if (isMultiplayerMatch)
             {
@@ -440,7 +441,7 @@ namespace Erikduss
             //check for gold requirement
             BasePlayer playerToCheck = GetLocalClientPlayerScript();
 
-            int ageUpCost = GameSettingsLoader.age1UpgradeToAge2Cost;
+            int ageUpCost = playerToCheck.playerCurrentAgeUpCost;
 
             if (playerToCheck.playerCurrentCurrencyAmount < ageUpCost) {
                 AudioManager.Instance.PlaySFXAudioClip(AudioManager.Instance.buttonClickedFailedAudioClip);
@@ -468,12 +469,42 @@ namespace Erikduss
 
         public void LevelupPlayerToNewAge(BasePlayer playerToSetFor)
         {
-            playerToSetFor.currentAgeOfPlayer = Ages.AGE_02;
+            Ages currentAgeOfPlayer = playerToSetFor.currentAgeOfPlayer;
 
-            inGameHUDManager.SetAgeUpButtonToNewAge();
+            Ages newAge;
 
-            inGameHUDManager.SetAvailableUnitsInShop(Ages.AGE_02);
+            switch (currentAgeOfPlayer)
+            {
+                case Ages.AGE_01:
+                        newAge = Ages.AGE_02;
+                        playerToSetFor.playerCurrentAgeUpCost = GameSettingsLoader.age2UpgradeToAge3Cost;
+                    break;
+                case Ages.AGE_02:
+                        newAge = Ages.AGE_03;
+                        playerToSetFor.playerCurrentAgeUpCost = GameSettingsLoader.age3UpgradeToAge4Cost;
+                    break;
+                case Ages.AGE_03:
+                        newAge = Ages.AGE_04;
+                        playerToSetFor.playerCurrentAgeUpCost = 9999; //cant age up anymore
+                    break;
+                case Ages.AGE_04:
+                        newAge = Ages.AGE_04; //cant age up anymore
+                        playerToSetFor.playerCurrentAgeUpCost = 9999; //cant age up anymore
+                    break;
+                default:
+                        newAge = currentAgeOfPlayer; //something went wrong
+                    break;
+            }
+
+            if (currentAgeOfPlayer == newAge) return;
+
+            playerToSetFor.currentAgeOfPlayer = newAge;
+
+            inGameHUDManager.SetAgeUpButtonToNewAge(newAge);
+
+            inGameHUDManager.SetAvailableUnitsInShop(newAge);
             inGameHUDManager.RefreshUnitShop(false);
+            inGameHUDManager.UpdatePlayerAgeUpCost();
         }
 
         public void ConfirmPlayer2LevelupToNewAge()
@@ -483,7 +514,7 @@ namespace Erikduss
 
         public void LevelupPlayer2ToNewAge()
         {
-            int ageUpCost = GameSettingsLoader.age1UpgradeToAge2Cost;
+            int ageUpCost = player02Script.playerCurrentAgeUpCost;
 
             if (player02Script.playerCurrentCurrencyAmount < ageUpCost)
             {
@@ -518,6 +549,16 @@ namespace Erikduss
             {
                 inGameHUDManager.UpdatePlayerAbilityCooldownBar(player01Script.playerAbilityCurrentCooldown);
             }
+        }
+
+        public void ReduceCostOfAgeUpgrade(Enums.TeamOwner player, int amount)
+        {
+            BasePlayer playerToReduceCostFor = player == Enums.TeamOwner.TEAM_01 ? player01Script : player02Script;
+
+            playerToReduceCostFor.playerCurrentAgeUpCost -= amount;
+            if (playerToReduceCostFor.playerCurrentAgeUpCost < 0) playerToReduceCostFor.playerCurrentAgeUpCost = 0;
+
+            inGameHUDManager.UpdatePlayerAgeUpCost();
         }
 
         public void ProcessExecuteAbilityRequestPlayer2(bool randomBool)
@@ -666,7 +707,7 @@ namespace Erikduss
                         currencyGainPercentagePlayer02 += GameSettingsLoader.powerUpGoldGainExtraAmount;
                     break;
                 case PowerupType.HealBase:
-                        team02HomeBase.HealDamage(GameSettingsLoader.powerUpBaseHealAmount);
+                        team02HomeBase.IncreaseMaxHealth(GameSettingsLoader.powerUpBaseHealAmount);
                     break;
                 case PowerupType.AbilityEmpower:
                         EffectsAndProjectilesSpawner.Instance.team02AbilityEmpowerAmount += GameSettingsLoader.powerUpAbilityEmpowerAmount;
@@ -709,6 +750,8 @@ namespace Erikduss
                     //Update powerups
                     inGameHUDManager.UpdatePlayerPowerUPRerollAmount(GetLocalClientPlayerScript());
                     inGameHUDManager.UpdateCurrentLockedPowerUpProgress();
+
+                    inGameHUDManager.UpdatePlayerAgeUpCost();
 
                     break;
                 case "PauseGameToggle":

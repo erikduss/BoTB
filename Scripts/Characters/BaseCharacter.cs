@@ -21,6 +21,8 @@ namespace Erikduss
 
 		public Enums.Ages unitCreatedAge = Enums.Ages.AGE_01;
 
+        private bool awardedDeathCompensation = false;
+
         public BaseCharacter CurrentTarget
         {
             get { return currentTarget; }
@@ -541,6 +543,39 @@ namespace Erikduss
                 {
                     GameManager.Instance.unitsSpawner.team02DamagedUnits.Remove(this);
                 }
+            }
+
+            if (!awardedDeathCompensation)
+            {
+                Enums.TeamOwner otherTeam = characterOwner == Enums.TeamOwner.TEAM_01 ? Enums.TeamOwner.TEAM_02 : Enums.TeamOwner.TEAM_01;
+
+                int ageMultiplier = 1;
+
+                switch (unitCreatedAge)
+                {
+                    case Enums.Ages.AGE_01:
+                        ageMultiplier = 1;
+                        break;
+                    case Enums.Ages.AGE_02:
+                        ageMultiplier = 2;
+                        break;
+                    case Enums.Ages.AGE_03:
+                        ageMultiplier = 3;
+                        break;
+                    case Enums.Ages.AGE_04:
+                        ageMultiplier = 4;
+                        break;
+                }
+
+                //we compensate both teams, the team that killed the unit is awarded more.
+
+                int compensationAmount = GameSettingsLoader.Instance.ageUpReductionDeathOwn * ageMultiplier;
+
+                GameManager.Instance.ReduceCostOfAgeUpgrade(characterOwner, compensationAmount);
+
+                int compensationAmountEnemy = GameSettingsLoader.Instance.ageUpReductionDeathEnemy * ageMultiplier;
+
+                GameManager.Instance.ReduceCostOfAgeUpgrade(otherTeam, compensationAmountEnemy);
             }
 
             isDeadOrDestroyed = true;

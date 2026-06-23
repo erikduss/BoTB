@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dh84ayceemm8e" path="res://Scripts/Characters/Battlemage.cs" id="1_ybu32"]
 [ext_resource type="SpriteFrames" uid="uid://cbrlqjfhxno34" path="res://Assets/Animation_SpriteFrames/Age_1/Battlemage.tres" id="2_16n38"]
 [ext_resource type="SpriteFrames" uid="uid://drmbdoskcwegi" path="res://Assets/Animation_SpriteFrames/Age_2/Battlemage_Age_2.tres" id="3_gj4k4"]
+[ext_resource type="SpriteFrames" uid="uid://47wu4erp2fbq" path="res://Assets/Animation_SpriteFrames/Age_3/Battlemage_Age_3.tres" id="4_fg8oo"]
 [ext_resource type="Script" uid="uid://ddv3pb3w5c16j" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_gj4k4"]
 [ext_resource type="Script" uid="uid://ypoyj5jbe2km" path="res://Scripts/Characters/StateMachine/IdleState.cs" id="6_4mogq"]
 [ext_resource type="Script" uid="uid://bt5bi7vemca8" path="res://Scripts/Characters/StateMachine/WalkingState.cs" id="7_ssb0e"]
@@ -15,7 +16,7 @@ size = Vector2(41, 39)
 collision_layer = 2
 collision_mask = 103
 script = ExtResource("1_ybu32")
-animatedSpriteFramesAgeBased = [ExtResource("2_16n38"), ExtResource("3_gj4k4")]
+animatedSpriteFramesAgeBased = [ExtResource("2_16n38"), ExtResource("3_gj4k4"), ExtResource("4_fg8oo")]
 initialStartingState = NodePath("StateMachine_States/IdleState")
 
 [node name="AnimationController" type="AnimatedSprite2D" parent="." unique_id=84920092]

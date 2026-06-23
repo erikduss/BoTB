@@ -71,10 +71,16 @@ namespace Erikduss
                     {
                         string dictionaryID = (((Enums.Ages)k).ToString() + "_" + ((Enums.UnitTypes)i).ToString());
 
-                        int unitCost = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == dictionaryID).FirstOrDefault().Value.unitCost;
+                        var unitDictValue = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == dictionaryID).FirstOrDefault();
 
-                        //For example the key is: AGE_01_Warrior
-                        unitsDefaultValueCosts.Add(dictionaryID, unitCost);
+                        //can happen due to not being implemented yet.
+                        if(unitDictValue.Value != null)
+                        {
+                            int unitCost = unitDictValue.Value.unitCost;
+
+                            //For example the key is: AGE_01_Warrior
+                            unitsDefaultValueCosts.Add(dictionaryID, unitCost);
+                        }
                     }
                 }
             }
@@ -186,7 +192,7 @@ namespace Erikduss
         {
             GD.Print("We aged up");
 
-            if (!GameManager.Instance.SpendPlayerCurrency(GameSettingsLoader.age1UpgradeToAge2Cost, Enums.TeamOwner.TEAM_02)) return;
+            if (!GameManager.Instance.SpendPlayerCurrency(GameManager.Instance.player02Script.playerCurrentAgeUpCost, Enums.TeamOwner.TEAM_02)) return;
 
             currentAgeOfPlayer = Ages.AGE_02;
 
@@ -197,6 +203,15 @@ namespace Erikduss
         {
             if (playerCurrentAmountOfPowerUpsOwed > 0 || hasUnlockedPowerUpCurrently)
             {
+                if (possiblePowerUps.Count == 0) {
+                    GD.Print("List was empty, remaking");
+                    for (int i = 0; i < Enum.GetNames(typeof(Enums.PowerupType)).Length; i++)
+                    {
+                        GD.Print((Enums.PowerupType)i);
+                        possiblePowerUps.Add((Enums.PowerupType)i);
+                    }
+                }
+
                 int rand = (int)(GD.Randi() % (possiblePowerUps.Count));
 
                 GameManager.Instance.AwardPlayer2WithPowerupBuff(possiblePowerUps[rand]);
@@ -298,7 +313,7 @@ namespace Erikduss
         {
             SetNewAgeUpgradeTimer();
 
-            if (playerCurrentCurrencyAmount > GameSettingsLoader.age1UpgradeToAge2Cost)
+            if (playerCurrentCurrencyAmount > GameManager.Instance.player02Script.playerCurrentAgeUpCost)
             {
                 if (currentAgeOfPlayer == Enums.Ages.AGE_01)
                 {

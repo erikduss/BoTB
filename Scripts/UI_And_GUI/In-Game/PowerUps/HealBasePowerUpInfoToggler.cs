@@ -26,7 +26,7 @@ namespace Erikduss
                 }
             }
 
-            GameManager.Instance.team01HomeBase.HealDamage(GameSettingsLoader.powerUpBaseHealAmount);
+            GameManager.Instance.team01HomeBase.IncreaseMaxHealth(GameSettingsLoader.powerUpBaseHealAmount);
         }
     }
 }

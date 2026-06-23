@@ -1,0 +1,89 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://dpwt5occkqtan"]
+
+[ext_resource type="Texture2D" uid="uid://b10l1nqkqchfd" path="res://Assets/Characters/Warrior_Age_3/Attack/Warrior_Age_3_Attack01.png" id="1_6tg65"]
+[ext_resource type="Texture2D" uid="uid://cs2dq0cq7jsth" path="res://Assets/Characters/Warrior_Age_3/Attack/Warrior_Age_3_Attack02.png" id="2_bd8t0"]
+[ext_resource type="Texture2D" uid="uid://cp257wrh1hf27" path="res://Assets/Characters/Warrior_Age_3/Attack/Warrior_Age_3_Attack03.png" id="3_proa8"]
+[ext_resource type="Texture2D" uid="uid://bxrkes6f1p88t" path="res://Assets/Characters/Warrior_Age_3/Attack/Warrior_Age_3_Attack04.png" id="4_2fvl1"]
+[ext_resource type="Texture2D" uid="uid://cdhj3ge5c0em3" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death01.png" id="5_ctbkp"]
+[ext_resource type="Texture2D" uid="uid://cgv7mxohn5meu" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death02.png" id="6_2stjo"]
+[ext_resource type="Texture2D" uid="uid://ddh2kv3upv6fh" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death03.png" id="7_rnjma"]
+[ext_resource type="Texture2D" uid="uid://c0lmwyrg5amr2" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death04.png" id="8_0wu8q"]
+[ext_resource type="Texture2D" uid="uid://jdfem8hlsvx8" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death05.png" id="9_3vtaj"]
+[ext_resource type="Texture2D" uid="uid://bdu10wlodt74i" path="res://Assets/Characters/Warrior_Age_3/Death/Warrior_Age_3_Death06.png" id="10_dqu24"]
+[ext_resource type="Texture2D" uid="uid://bxbkbsnvuu2vs" path="res://Assets/Characters/Warrior_Age_3/Idle/Warrior_Age_3-Idle_Frame-1.png" id="11_pt86o"]
+[ext_resource type="Texture2D" uid="uid://cf78yw3o7yenx" path="res://Assets/Characters/Warrior_Age_3/Idle/Warrior_Age_3-Idle_Frame-2.png" id="12_kg5mx"]
+[ext_resource type="Texture2D" uid="uid://bn2oqqxt1tj4g" path="res://Assets/Characters/Warrior_Age_3/Idle/Warrior_Age_3-Idle_Frame-3.png" id="13_djlix"]
+[ext_resource type="Texture2D" uid="uid://cj16tp20c50h2" path="res://Assets/Characters/Warrior_Age_3/Walk/Warrior_Age_3-Frame-1.png" id="14_101kf"]
+[ext_resource type="Texture2D" uid="uid://bhwwatbv4o0ej" path="res://Assets/Characters/Warrior_Age_3/Walk/Warrior_Age_3-Frame-2.png" id="15_upvwy"]
+[ext_resource type="Texture2D" uid="uid://dvflav47h03qx" path="res://Assets/Characters/Warrior_Age_3/Walk/Warrior_Age_3-Frame-3.png" id="16_2y87l"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.8,
+"texture": ExtResource("1_6tg65")
+}, {
+"duration": 0.3,
+"texture": ExtResource("2_bd8t0")
+}, {
+"duration": 0.3,
+"texture": ExtResource("3_proa8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2fvl1")
+}],
+"loop": false,
+"name": &"Attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("5_ctbkp")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_2stjo")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_rnjma")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_0wu8q")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_3vtaj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_dqu24")
+}],
+"loop": false,
+"name": &"Death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_pt86o")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_kg5mx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_djlix")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_101kf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_upvwy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_2y87l")
+}],
+"loop": true,
+"name": &"Walking",
+"speed": 5.0
+}]

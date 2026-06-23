@@ -61,7 +61,7 @@ namespace Erikduss
                 //we want a warrior to hit through
                 if (currentUnitsInShop.Contains(Enums.UnitTypes.Warrior))
                 {
-                    if (GameManager.Instance.unitsSpawner.team02AliveUnitDictionary.Count == 0 || GameManager.Instance.unitsSpawner.team02AliveUnitDictionary.Values.Where(x => x.unitType == Enums.UnitTypes.Warrior).First() == null)
+                    if (GameManager.Instance.unitsSpawner.team02AliveUnitDictionary.Count == 0 || GameManager.Instance.unitsSpawner.team02AliveUnitDictionary.Values.Where(x => x.unitType == Enums.UnitTypes.Warrior).FirstOrDefault() == null)
                     {
                         //we dont have a warrior yet.
                         int indexOfWarrior = currentUnitsInShop.IndexOf(Enums.UnitTypes.Warrior);

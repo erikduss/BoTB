@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ifc4l70hg747" path="res://Scripts/Characters/Mass_Healer.cs" id="1_sggt1"]
 [ext_resource type="SpriteFrames" uid="uid://dony4rrjmxrg8" path="res://Assets/Animation_SpriteFrames/Age_1/Mass_Healer.tres" id="2_ktua6"]
 [ext_resource type="SpriteFrames" uid="uid://bbcimyxih8lob" path="res://Assets/Animation_SpriteFrames/Age_2/Mass_Healer_Age_2.tres" id="3_fp86b"]
+[ext_resource type="SpriteFrames" uid="uid://dwarq030ot2iu" path="res://Assets/Animation_SpriteFrames/Age_3/Mass_Healer_Age_3.tres" id="4_fp86b"]
 [ext_resource type="Script" uid="uid://ddv3pb3w5c16j" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_ktua6"]
 [ext_resource type="Script" uid="uid://ypoyj5jbe2km" path="res://Scripts/Characters/StateMachine/IdleState.cs" id="6_xynyu"]
 [ext_resource type="Script" uid="uid://bt5bi7vemca8" path="res://Scripts/Characters/StateMachine/WalkingState.cs" id="7_7oie8"]
@@ -15,7 +16,7 @@ size = Vector2(41, 39)
 collision_layer = 2
 collision_mask = 103
 script = ExtResource("1_sggt1")
-animatedSpriteFramesAgeBased = [ExtResource("2_ktua6"), ExtResource("3_fp86b")]
+animatedSpriteFramesAgeBased = [ExtResource("2_ktua6"), ExtResource("3_fp86b"), ExtResource("4_fp86b")]
 initialStartingState = NodePath("StateMachine_States/IdleState")
 
 [node name="AnimationController" type="AnimatedSprite2D" parent="." unique_id=2003821859]

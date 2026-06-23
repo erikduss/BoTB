@@ -15,8 +15,10 @@ namespace Erikduss
 		public enum Ages
 		{
 			AGE_01,
-			AGE_02
-		}
+			AGE_02,
+            AGE_03,
+            AGE_04
+        }
 
 		public enum UnitTypes
 		{
