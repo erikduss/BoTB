@@ -25,6 +25,9 @@ public partial class Assassin : BaseCharacter
             case Enums.Ages.AGE_02:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age02_AssassinSettingsConfig;
                 break;
+            case Enums.Ages.AGE_03:
+                loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig;
+                break;
             default:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age01_AssassinSettingsConfig;
                 break;

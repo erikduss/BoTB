@@ -1,0 +1,120 @@
+[gd_scene format=3 uid="uid://g452c2bj1sjv"]
+
+[ext_resource type="Texture2D" uid="uid://cug33b0okulke" path="res://Assets/UI/Ingame_UI/Age_Upgrade_Buttons/Age01Upgrade_Hover_button.png" id="1_km4eq"]
+[ext_resource type="BitMap" uid="uid://dlgq6h1ph38n8" path="res://Assets/UI/Ingame_UI/Age_Upgrade_Buttons/Age01Upgrade_Clickmask.png" id="2_wxux4"]
+[ext_resource type="Script" uid="uid://bca60t5d28dsv" path="res://Scripts/UI_And_GUI/In-Game/AgeUpInfoToggler.cs" id="3_v5j5g"]
+[ext_resource type="Texture2D" uid="uid://dgk4w1x335prf" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/UnitInfoPanel.png" id="4_mm5ut"]
+[ext_resource type="Texture2D" uid="uid://ds2n52y0ukkld" path="res://Assets/UI/Ingame_UI/Icons/Coins.png" id="5_duqrx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jcxrx"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l0gp8"]
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_mkrm2"]
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_347b3"]
+font_size = 18
+font_color = Color(0, 0, 0, 1)
+
+[node name="Age02UpgradeButton" type="TextureButton" unique_id=1939408339 node_paths=PackedStringArray("upgradeCostLabel")]
+offset_right = 192.0
+offset_bottom = 192.0
+texture_normal = ExtResource("1_km4eq")
+texture_hover = ExtResource("1_km4eq")
+texture_click_mask = ExtResource("2_wxux4")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_v5j5g")
+upgradeCostLabel = NodePath("AgeUpgradeInfo/AgeUpCostInfo/AgeUpCost")
+
+[node name="AgeUpgradeInfo" type="TextureRect" parent="." unique_id=69444745]
+visible = false
+z_index = -1
+layout_mode = 0
+offset_left = 165.0
+offset_top = 40.0
+offset_right = 421.0
+offset_bottom = 360.0
+pivot_offset = Vector2(128, 0)
+mouse_filter = 2
+texture = ExtResource("4_mm5ut")
+
+[node name="AgeUpText" type="Label" parent="AgeUpgradeInfo" unique_id=1453795791]
+custom_minimum_size = Vector2(420, 150)
+layout_mode = 0
+offset_left = 22.0
+offset_top = 24.0
+offset_right = 442.0
+offset_bottom = 174.0
+scale = Vector2(0.5, 0.5)
+text = "AGE_UP"
+label_settings = SubResource("LabelSettings_jcxrx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgeUpCostInfo" type="Control" parent="AgeUpgradeInfo" unique_id=2143363165]
+anchors_preset = 0
+offset_left = 25.0
+offset_top = 110.0
+offset_right = 225.0
+offset_bottom = 140.0
+
+[node name="TextureRect" type="TextureRect" parent="AgeUpgradeInfo/AgeUpCostInfo" unique_id=1765817295]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 0
+offset_left = 60.0
+offset_right = 90.0
+offset_bottom = 30.0
+texture = ExtResource("5_duqrx")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AgeUpCost" type="Label" parent="AgeUpgradeInfo/AgeUpCostInfo" unique_id=1740500978]
+layout_mode = 0
+offset_left = 90.0
+offset_right = 136.0
+offset_bottom = 28.0
+scale = Vector2(0.5, 0.5)
+text = "9999999"
+label_settings = SubResource("LabelSettings_l0gp8")
+
+[node name="BoxContainer" type="BoxContainer" parent="AgeUpgradeInfo" unique_id=1107596793]
+custom_minimum_size = Vector2(410, 0)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 140.0
+offset_right = 435.0
+offset_bottom = 460.0
+scale = Vector2(0.5, 0.5)
+
+[node name="AgeUpDescription" type="Label" parent="AgeUpgradeInfo/BoxContainer" unique_id=743662885]
+custom_minimum_size = Vector2(410, 225)
+layout_mode = 2
+text = "AGE_UP_DESCRIPTION"
+label_settings = SubResource("LabelSettings_mkrm2")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AgeUpDescription2" type="Label" parent="AgeUpgradeInfo" unique_id=857850823]
+custom_minimum_size = Vector2(410, 100)
+layout_mode = 0
+offset_left = 23.0
+offset_top = 25.0
+offset_right = 433.0
+offset_bottom = 125.0
+scale = Vector2(0.5, 0.5)
+text = "CURRENTLY_UNAVAILABLE"
+label_settings = SubResource("LabelSettings_347b3")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="focus_entered" from="." to="." method="ShowAgeUpInfoOnFocus"]
+[connection signal="focus_exited" from="." to="." method="HideAgeUpInfoOnLoseFocus"]
+[connection signal="mouse_entered" from="." to="." method="ShowAgeUpInfoOnHover"]
+[connection signal="mouse_exited" from="." to="." method="HideAgeUpInfoOnLoseHover"]

@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://6h640ilkj0gm"
+path="res://.godot/imported/BuySimpleSoldierButton_ClickMask.png-2b23e758baefb24fe328fd6e0f586930.res"
+
+[deps]
+
+source_file="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png"
+dest_files=["res://.godot/imported/BuySimpleSoldierButton_ClickMask.png-2b23e758baefb24fe328fd6e0f586930.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

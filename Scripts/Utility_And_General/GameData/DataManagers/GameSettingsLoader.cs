@@ -20,8 +20,8 @@ namespace Erikduss
         public GameUserOptionsManager gameUserOptionsManager = new GameUserOptionsManager();
 
         //Game loop Statics
-        public static int age1UpgradeToAge2Cost = 250; //250
-        public static int age2UpgradeToAge3Cost = 500; //500
+        public static int age1UpgradeToAge2Cost = 25; //250
+        public static int age2UpgradeToAge3Cost = 50; //500
         public static int age3UpgradeToAge4Cost = 1000; //1000
         public static int homeBaseMaxHealthValue = 1000;
 

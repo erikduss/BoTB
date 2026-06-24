@@ -496,9 +496,13 @@ namespace Erikduss
                     break;
             }
 
+            GD.Print("Aging up to: " + newAge);
+
             if (currentAgeOfPlayer == newAge) return;
 
             playerToSetFor.currentAgeOfPlayer = newAge;
+
+            GD.Print("Setting new values");
 
             inGameHUDManager.SetAgeUpButtonToNewAge(newAge);
 

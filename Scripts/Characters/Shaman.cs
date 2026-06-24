@@ -29,6 +29,9 @@ namespace Erikduss
                 case Enums.Ages.AGE_02:
                     loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age02_ShamanSettingsConfig;
                     break;
+                case Enums.Ages.AGE_03:
+                    loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig;
+                    break;
                 default:
                     loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age01_ShamanSettingsConfig;
                     break;

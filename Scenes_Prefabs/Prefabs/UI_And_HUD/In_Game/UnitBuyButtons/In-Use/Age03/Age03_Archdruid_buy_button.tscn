@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://drdmj8echbvtr"]
+
+[ext_resource type="Texture2D" uid="uid://mq4mjn4ed6yo" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_03/Archdruid/Age03_BuyArchdruidButton_Default.png" id="1_6ikhx"]
+[ext_resource type="Texture2D" uid="uid://bq7fiyhcb2wep" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_03/Archdruid/Age03_BuyArchdruidButton_Hover.png" id="2_wsvma"]
+[ext_resource type="BitMap" uid="uid://6h640ilkj0gm" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png" id="3_ovqm5"]
+[ext_resource type="Script" uid="uid://br2el52ghxaau" path="res://Scripts/UI_And_GUI/In-Game/UnitInfoToggler.cs" id="4_j0e0t"]
+[ext_resource type="Texture2D" uid="uid://dgk4w1x335prf" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/UnitInfoPanel.png" id="5_ita72"]
+[ext_resource type="Texture2D" uid="uid://ds2n52y0ukkld" path="res://Assets/UI/Ingame_UI/Icons/Coins.png" id="6_aoh11"]
+[ext_resource type="Texture2D" uid="uid://c5so22xfk6o01" path="res://Assets/UI/Ingame_UI/Icons/HealthHeart.png" id="7_lp2sv"]
+[ext_resource type="Texture2D" uid="uid://con05j3gt50un" path="res://Assets/UI/Ingame_UI/Icons/ArmourValue.png" id="8_t2nnt"]
+[ext_resource type="Texture2D" uid="uid://ht5ctue3wu44" path="res://Assets/UI/Ingame_UI/Icons/AttackValue.png" id="9_t1un1"]
+[ext_resource type="Texture2D" uid="uid://ch4xsojm2t7td" path="res://Assets/Characters/Archdruid/Transform/Archdruid_Age_1_Transform04.png" id="10_3rakq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_53u5g"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_j3vve"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1phk3"]
+font_size = 26
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_05uyv"]
+font_size = 26
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_or6mu"]
+font_size = 26
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_l8gil"]
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[node name="ArchdruidBuyButton" type="TextureButton" unique_id=975057727]
+texture_normal = ExtResource("1_6ikhx")
+texture_hover = ExtResource("2_wsvma")
+texture_click_mask = ExtResource("3_ovqm5")
+script = ExtResource("4_j0e0t")
+thisUnitType = 7
+thisUnitAge = 2
+
+[node name="UnitInfo" type="TextureRect" parent="." unique_id=1070398416]
+visible = false
+z_index = -1
+layout_mode = 0
+offset_left = -74.0
+offset_top = 70.0
+offset_right = 182.0
+offset_bottom = 422.0
+pivot_offset = Vector2(128, 0)
+mouse_filter = 2
+texture = ExtResource("5_ita72")
+
+[node name="HBoxContainer" type="Control" parent="UnitInfo" unique_id=1881256608]
+anchors_preset = 0
+offset_top = 27.5
+offset_right = 263.0
+offset_bottom = 107.5
+
+[node name="UnitCostInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=1439862032]
+anchors_preset = 0
+offset_left = 20.0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="UnitCost" type="Label" parent="UnitInfo/HBoxContainer/UnitCostInfo" unique_id=1986653881]
+custom_minimum_size = Vector2(55, 45)
+layout_mode = 0
+offset_top = 27.5
+offset_right = 55.0
+offset_bottom = 72.5
+scale = Vector2(0.5, 0.5)
+text = "100"
+label_settings = SubResource("LabelSettings_53u5g")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitCostInfo" unique_id=484792778]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 0
+offset_left = 25.0
+offset_right = 55.0
+offset_bottom = 80.0
+texture = ExtResource("6_aoh11")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UnitName" type="Label" parent="UnitInfo/HBoxContainer" unique_id=1509649871]
+custom_minimum_size = Vector2(105, 0)
+layout_mode = 0
+offset_left = 36.5
+offset_right = 392.5
+offset_bottom = 160.0
+scale = Vector2(0.5, 0.5)
+text = "Warrior"
+label_settings = SubResource("LabelSettings_j3vve")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnitHealthInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=955138508]
+anchors_preset = 0
+offset_left = 180.0
+offset_top = 7.5
+offset_right = 220.0
+offset_bottom = 47.5
+
+[node name="HealthIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitHealthInfo" unique_id=1348949792]
+custom_minimum_size = Vector2(20, 10)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("7_lp2sv")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthValue" type="Label" parent="UnitInfo/HBoxContainer/UnitHealthInfo" unique_id=1327956014]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 2.0
+offset_right = 43.0
+offset_bottom = 20.0
+scale = Vector2(0.5, 0.5)
+text = "20"
+label_settings = SubResource("LabelSettings_1phk3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnitArmourInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=200644664]
+anchors_preset = 0
+offset_left = 180.0
+offset_top = 27.5
+offset_right = 220.0
+offset_bottom = 67.5
+
+[node name="ArmorIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitArmourInfo" unique_id=803998609]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("8_t2nnt")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArmorValue" type="Label" parent="UnitInfo/HBoxContainer/UnitArmourInfo" unique_id=319459780]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 2.0
+offset_right = 35.0
+offset_bottom = 20.0
+scale = Vector2(0.5, 0.5)
+text = "20"
+label_settings = SubResource("LabelSettings_05uyv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UnitAttackInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=1722384929]
+anchors_preset = 0
+offset_left = 180.0
+offset_top = 47.5
+offset_right = 220.0
+offset_bottom = 87.5
+
+[node name="AttackIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitAttackInfo" unique_id=517443689]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+texture = ExtResource("9_t1un1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AttackValue" type="Label" parent="UnitInfo/HBoxContainer/UnitAttackInfo" unique_id=551812679]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 2.0
+offset_right = 35.0
+offset_bottom = 20.0
+scale = Vector2(0.5, 0.5)
+text = "10"
+label_settings = SubResource("LabelSettings_or6mu")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoxContainer" type="BoxContainer" parent="UnitInfo" unique_id=397285027]
+custom_minimum_size = Vector2(410, 0)
+layout_mode = 0
+offset_left = 25.0
+offset_top = 110.0
+offset_right = 435.0
+offset_bottom = 550.0
+scale = Vector2(0.5, 0.5)
+
+[node name="UnitDescription" type="Label" parent="UnitInfo/BoxContainer" unique_id=682518392]
+custom_minimum_size = Vector2(410, 300)
+layout_mode = 2
+text = "Attacks of this unit damages additional units, up to 2 extra units."
+label_settings = SubResource("LabelSettings_l8gil")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TransformationPreview" type="TextureRect" parent="UnitInfo" unique_id=1571816868]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 0
+offset_left = 84.0
+offset_top = 243.0
+offset_right = 180.0
+offset_bottom = 339.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("10_3rakq")
+expand_mode = 5
+stretch_mode = 5
+
+[connection signal="focus_entered" from="." to="." method="ShowUnitInfoOnFocus"]
+[connection signal="focus_exited" from="." to="." method="HideUnitInfoOnLoseFocus"]
+[connection signal="mouse_entered" from="." to="." method="ShowUnitInfoOnHover"]
+[connection signal="mouse_exited" from="." to="." method="HideUnitInfoOnLoseHover"]
+[connection signal="pressed" from="." to="." method="BuyUnitButtonPressed"]

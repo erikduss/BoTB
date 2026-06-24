@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://hhc12x8rvxoa"]
+
+[ext_resource type="Script" uid="uid://d1dpwos8gy1r7" path="res://Scripts/Utility_And_General/Projectiles_And_Effects/BattlemageAge1ProjectilePhysics.cs" id="1_pf6nn"]
+[ext_resource type="Script" uid="uid://dot24guovnitm" path="res://Scripts/Utility_And_General/Projectiles_And_Effects/BattlemageAge1Projectile.cs" id="2_pjwwv"]
+[ext_resource type="Texture2D" uid="uid://n1v22y45eref" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_3.png" id="3_pf6nn"]
+[ext_resource type="Texture2D" uid="uid://bcj6tea2knu25" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_1.png" id="4_pjwwv"]
+[ext_resource type="Texture2D" uid="uid://dkheqtbfma3hu" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_2.png" id="5_oyk78"]
+[ext_resource type="Texture2D" uid="uid://hfhxjybf1eab" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_4.png" id="6_c2h4y"]
+[ext_resource type="Texture2D" uid="uid://c1lritxd5jaot" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_5.png" id="7_5gp2q"]
+[ext_resource type="Texture2D" uid="uid://dkyggxkfxnjvx" path="res://Assets/Characters/Battlemage_Age_2/Projectile/Battlemage_Age_2_ThrowingKnifeProjectile_Frame_6.png" id="8_oi7sa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rhica"]
+size = Vector2(33, 10)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dyqjc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_pf6nn")
+}],
+"loop": true,
+"name": &"TargetHit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": ExtResource("4_pjwwv")
+}, {
+"duration": 0.5,
+"texture": ExtResource("5_oyk78")
+}, {
+"duration": 0.5,
+"texture": ExtResource("3_pf6nn")
+}, {
+"duration": 0.5,
+"texture": ExtResource("6_c2h4y")
+}, {
+"duration": 0.5,
+"texture": ExtResource("7_5gp2q")
+}, {
+"duration": 0.5,
+"texture": ExtResource("8_oi7sa")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="BattlemageAge2Projectile" type="RigidBody2D" unique_id=954908729 node_paths=PackedStringArray("attachedProjectileScript")]
+collision_layer = 16
+collision_mask = 6
+mass = 10.0
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_pf6nn")
+attachedProjectileScript = NodePath("Node2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=536879678]
+position = Vector2(-6.5, -5)
+shape = SubResource("RectangleShape2D_rhica")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=507639680 node_paths=PackedStringArray("animatedSprite", "rigidBody")]
+script = ExtResource("2_pjwwv")
+animatedSprite = NodePath("AnimatedSprite2D")
+rigidBody = NodePath("..")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Node2D" unique_id=351204410]
+sprite_frames = SubResource("SpriteFrames_dyqjc")
+animation = &"TargetHit"
+autoplay = "default"
+
+[connection signal="body_entered" from="." to="Node2D" method="OnCollisionEnter"]
+[connection signal="body_exited" from="." to="Node2D" method="OnCollisionExit"]

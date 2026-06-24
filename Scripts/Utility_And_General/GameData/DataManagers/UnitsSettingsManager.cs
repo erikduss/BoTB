@@ -36,6 +36,17 @@ namespace Erikduss
         public UnitSettingsConfig Age02_ArchdruidSettingsConfig = new UnitSettingsConfig();
         public UnitSettingsConfig Age02_ShamanSettingsConfig = new UnitSettingsConfig();
 
+        //Age 02
+        public UnitSettingsConfig Age03_WarriorSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_RangerSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_AssassinSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_TankSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_BattlemageSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_MassHealerSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_EnforcerSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_ArchdruidSettingsConfig = new UnitSettingsConfig();
+        public UnitSettingsConfig Age03_ShamanSettingsConfig = new UnitSettingsConfig();
+
         #endregion
 
         private void SetFileInfo(Enums.UnitTypes unitType, Enums.Ages unitAge)
@@ -183,6 +194,42 @@ namespace Erikduss
                         default:
                             GD.PrintErr("Unit type not implemented: UnitSettingsManager.cs (SetCurrentWorkingValues Age2)");
                             currentWorkingConfig = Age02_WarriorSettingsConfig;
+                            break;
+                    }
+                    break;
+                case Enums.Ages.AGE_03:
+                    switch (unitType)
+                    {
+                        case Enums.UnitTypes.Warrior:
+                            currentWorkingConfig = Age03_WarriorSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Assassin:
+                            currentWorkingConfig = Age03_AssassinSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Enforcer:
+                            currentWorkingConfig = Age03_EnforcerSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Tank:
+                            currentWorkingConfig = Age03_TankSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Battlemage:
+                            currentWorkingConfig = Age03_BattlemageSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Mass_Healer:
+                            currentWorkingConfig = Age03_MassHealerSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Ranger:
+                            currentWorkingConfig = Age03_RangerSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Archdruid:
+                            currentWorkingConfig = Age03_ArchdruidSettingsConfig;
+                            break;
+                        case Enums.UnitTypes.Shaman:
+                            currentWorkingConfig = Age03_ShamanSettingsConfig;
+                            break;
+                        default:
+                            GD.PrintErr("Unit type not implemented: UnitSettingsManager.cs (SetCurrentWorkingValues Age2)");
+                            currentWorkingConfig = Age03_WarriorSettingsConfig;
                             break;
                     }
                     break;

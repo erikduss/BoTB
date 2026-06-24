@@ -1,10 +1,10 @@
-[gd_scene load_steps=16 format=3 uid="uid://ct16o8pm0l5rp"]
+[gd_scene format=3 uid="uid://ct16o8pm0l5rp"]
 
-[ext_resource type="Texture2D" uid="uid://uh36gynkovkq" path="res://Assets/UI/Ingame_UI/UnitButtons/MassHealer/BuyMassHealerButton_Default.png" id="1_78jun"]
-[ext_resource type="Texture2D" uid="uid://c7f8gacke8mca" path="res://Assets/UI/Ingame_UI/UnitButtons/MassHealer/BuyMassHealerButton_Hover.png" id="2_h6run"]
-[ext_resource type="BitMap" uid="uid://esd2jqs3o7y4" path="res://Assets/UI/Ingame_UI/UnitButtons/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png" id="3_g8b31"]
+[ext_resource type="Texture2D" uid="uid://s05bxuuegcog" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/MassHealer/Age01_BuyMassHealerButton_Default.png" id="1_c2tq5"]
+[ext_resource type="Texture2D" uid="uid://3ud75y0gr53o" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/MassHealer/Age01_BuyMassHealerButton_Hover.png" id="2_wltnp"]
+[ext_resource type="BitMap" uid="uid://6h640ilkj0gm" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png" id="3_g8b31"]
 [ext_resource type="Script" uid="uid://br2el52ghxaau" path="res://Scripts/UI_And_GUI/In-Game/UnitInfoToggler.cs" id="4_mte0j"]
-[ext_resource type="Texture2D" uid="uid://dgk4w1x335prf" path="res://Assets/UI/Ingame_UI/UnitButtons/UnitInfoPanel.png" id="5_54m7d"]
+[ext_resource type="Texture2D" uid="uid://dgk4w1x335prf" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/UnitInfoPanel.png" id="5_54m7d"]
 [ext_resource type="Texture2D" uid="uid://ds2n52y0ukkld" path="res://Assets/UI/Ingame_UI/Icons/Coins.png" id="6_52boh"]
 [ext_resource type="Texture2D" uid="uid://c5so22xfk6o01" path="res://Assets/UI/Ingame_UI/Icons/HealthHeart.png" id="7_d62hm"]
 [ext_resource type="Texture2D" uid="uid://con05j3gt50un" path="res://Assets/UI/Ingame_UI/Icons/ArmourValue.png" id="8_k4n38"]
@@ -34,14 +34,14 @@ font_color = Color(0, 0, 0, 1)
 font_size = 32
 font_color = Color(0, 0, 0, 1)
 
-[node name="MassHealerBuyButton" type="TextureButton"]
-texture_normal = ExtResource("1_78jun")
-texture_hover = ExtResource("2_h6run")
+[node name="MassHealerBuyButton" type="TextureButton" unique_id=1823101]
+texture_normal = ExtResource("1_c2tq5")
+texture_hover = ExtResource("2_wltnp")
 texture_click_mask = ExtResource("3_g8b31")
 script = ExtResource("4_mte0j")
 thisUnitType = 5
 
-[node name="UnitInfo" type="TextureRect" parent="."]
+[node name="UnitInfo" type="TextureRect" parent="." unique_id=1162708252]
 visible = false
 z_index = -1
 layout_mode = 0
@@ -53,22 +53,21 @@ pivot_offset = Vector2(128, 0)
 mouse_filter = 2
 texture = ExtResource("5_54m7d")
 
-[node name="HBoxContainer" type="Control" parent="UnitInfo"]
+[node name="HBoxContainer" type="Control" parent="UnitInfo" unique_id=1165312099]
 anchors_preset = 0
 offset_top = 27.5
 offset_right = 263.0
 offset_bottom = 107.5
 
-[node name="UnitCostInfo" type="Control" parent="UnitInfo/HBoxContainer"]
-layout_mode = 3
+[node name="UnitCostInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=275814012]
 anchors_preset = 0
 offset_left = 20.0
 offset_right = 80.0
 offset_bottom = 80.0
 
-[node name="UnitCost" type="Label" parent="UnitInfo/HBoxContainer/UnitCostInfo"]
+[node name="UnitCost" type="Label" parent="UnitInfo/HBoxContainer/UnitCostInfo" unique_id=268808393]
 custom_minimum_size = Vector2(55, 45)
-layout_mode = 2
+layout_mode = 0
 offset_top = 27.5
 offset_right = 55.0
 offset_bottom = 72.5
@@ -78,9 +77,9 @@ label_settings = SubResource("LabelSettings_1umdm")
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitCostInfo"]
+[node name="TextureRect" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitCostInfo" unique_id=1502064500]
 custom_minimum_size = Vector2(30, 30)
-layout_mode = 2
+layout_mode = 0
 offset_left = 25.0
 offset_right = 55.0
 offset_bottom = 80.0
@@ -88,9 +87,9 @@ texture = ExtResource("6_52boh")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="UnitName" type="Label" parent="UnitInfo/HBoxContainer"]
+[node name="UnitName" type="Label" parent="UnitInfo/HBoxContainer" unique_id=818357352]
 custom_minimum_size = Vector2(105, 0)
-layout_mode = 2
+layout_mode = 0
 offset_left = 36.5
 offset_right = 392.5
 offset_bottom = 160.0
@@ -100,24 +99,24 @@ label_settings = SubResource("LabelSettings_j3vve")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UnitHealthInfo" type="Control" parent="UnitInfo/HBoxContainer"]
+[node name="UnitHealthInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=1898896544]
 anchors_preset = 0
 offset_left = 180.0
 offset_top = 7.5
 offset_right = 220.0
 offset_bottom = 47.5
 
-[node name="HealthIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitHealthInfo"]
+[node name="HealthIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitHealthInfo" unique_id=218260241]
 custom_minimum_size = Vector2(20, 10)
-layout_mode = 2
+layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
 texture = ExtResource("7_d62hm")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="HealthValue" type="Label" parent="UnitInfo/HBoxContainer/UnitHealthInfo"]
-layout_mode = 2
+[node name="HealthValue" type="Label" parent="UnitInfo/HBoxContainer/UnitHealthInfo" unique_id=931378594]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 2.0
 offset_right = 43.0
@@ -128,24 +127,24 @@ label_settings = SubResource("LabelSettings_2uw2y")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UnitArmourInfo" type="Control" parent="UnitInfo/HBoxContainer"]
+[node name="UnitArmourInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=1354945183]
 anchors_preset = 0
 offset_left = 180.0
 offset_top = 27.5
 offset_right = 220.0
 offset_bottom = 67.5
 
-[node name="ArmorIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitArmourInfo"]
+[node name="ArmorIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitArmourInfo" unique_id=1082389158]
 custom_minimum_size = Vector2(10, 10)
-layout_mode = 2
+layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
 texture = ExtResource("8_k4n38")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ArmorValue" type="Label" parent="UnitInfo/HBoxContainer/UnitArmourInfo"]
-layout_mode = 2
+[node name="ArmorValue" type="Label" parent="UnitInfo/HBoxContainer/UnitArmourInfo" unique_id=277892540]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 2.0
 offset_right = 35.0
@@ -156,24 +155,24 @@ label_settings = SubResource("LabelSettings_qlicn")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UnitAttackInfo" type="Control" parent="UnitInfo/HBoxContainer"]
+[node name="UnitAttackInfo" type="Control" parent="UnitInfo/HBoxContainer" unique_id=1214668104]
 anchors_preset = 0
 offset_left = 180.0
 offset_top = 47.5
 offset_right = 220.0
 offset_bottom = 87.5
 
-[node name="AttackIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitAttackInfo"]
+[node name="AttackIcon" type="TextureRect" parent="UnitInfo/HBoxContainer/UnitAttackInfo" unique_id=1483172978]
 custom_minimum_size = Vector2(10, 10)
-layout_mode = 2
+layout_mode = 0
 offset_right = 20.0
 offset_bottom = 20.0
 texture = ExtResource("9_7mlrl")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="AttackValue" type="Label" parent="UnitInfo/HBoxContainer/UnitAttackInfo"]
-layout_mode = 2
+[node name="AttackValue" type="Label" parent="UnitInfo/HBoxContainer/UnitAttackInfo" unique_id=1505715989]
+layout_mode = 0
 offset_left = 20.0
 offset_top = 2.0
 offset_right = 35.0
@@ -184,7 +183,7 @@ label_settings = SubResource("LabelSettings_j4rt6")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BoxContainer" type="BoxContainer" parent="UnitInfo"]
+[node name="BoxContainer" type="BoxContainer" parent="UnitInfo" unique_id=887616978]
 custom_minimum_size = Vector2(410, 0)
 layout_mode = 0
 offset_left = 25.0
@@ -193,7 +192,7 @@ offset_right = 435.0
 offset_bottom = 550.0
 scale = Vector2(0.5, 0.5)
 
-[node name="UnitDescription" type="Label" parent="UnitInfo/BoxContainer"]
+[node name="UnitDescription" type="Label" parent="UnitInfo/BoxContainer" unique_id=179966360]
 custom_minimum_size = Vector2(410, 300)
 layout_mode = 2
 text = "Attacks of this unit damages additional units, up to 2 extra units."

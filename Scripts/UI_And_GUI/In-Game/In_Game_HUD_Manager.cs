@@ -60,6 +60,16 @@ namespace Erikduss
         public PackedScene age02_archdruidBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age02/Age02_Archdruid_buy_button.tscn");
         public PackedScene age02_shamanBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age02/Age02_Shaman_buy_button.tscn");
 
+        public PackedScene age03_warriorBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_simple_soldier_buy_button.tscn");
+        public PackedScene age03_assassinBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Assassin_buy_button.tscn");
+        public PackedScene age03_battlemageBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Battlemage_buy_button.tscn");
+        public PackedScene age03_enforcerBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Enforcer_buy_button.tscn");
+        public PackedScene age03_masshealerBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_MassHealer_buy_button.tscn");
+        public PackedScene age03_rangerBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Ranger_buy_button.tscn");
+        public PackedScene age03_tankBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Tank_buy_button.tscn");
+        public PackedScene age03_archdruidBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Archdruid_buy_button.tscn");
+        public PackedScene age03_shamanBuyButtonPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age03/Age03_Shaman_buy_button.tscn");
+
         #endregion
 
         //PowerUp Hud
@@ -83,6 +93,8 @@ namespace Erikduss
         public PackedScene age3AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
         public PackedScene age4AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
         public PackedScene age2AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
+        public PackedScene age3AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
+        public PackedScene age4AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
 
         // Called when the node enters the scene tree for the first time.
         public override void _Ready()
@@ -134,8 +146,9 @@ namespace Erikduss
                 availableUnitsBuyButtons.Add(archdruidBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(shamanBuyButtonPrefab);
             }
-            else
+            else if (age == Ages.AGE_02)
             {
+                GD.Print("Loading age 2 buttons");
                 availableUnitsBuyButtons.Add(age02_warriorBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age02_assassinBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age02_battlemageBuyButtonPrefab);
@@ -145,6 +158,19 @@ namespace Erikduss
                 availableUnitsBuyButtons.Add(age02_tankBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age02_archdruidBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age02_shamanBuyButtonPrefab);
+            }
+            else
+            {
+                GD.Print("Loading age 3 buttons");
+                availableUnitsBuyButtons.Add(age03_warriorBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_assassinBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_battlemageBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_enforcerBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_masshealerBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_rangerBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_tankBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_archdruidBuyButtonPrefab);
+                availableUnitsBuyButtons.Add(age03_shamanBuyButtonPrefab);
             }
         }
 
@@ -648,7 +674,12 @@ namespace Erikduss
 
         public void SetAgeUpButtonToNewAge(Ages newAge)
         {
-            ageUpControl.QueueFree();
+            //if(ageUpControl != null)
+            //    ageUpControl.QueueFree();
+            if (currentlyActiveAgeUpControl != null)
+            {
+                currentlyActiveAgeUpControl.QueueFree();
+            }
 
             Control newageUpControl;
 
@@ -676,9 +707,29 @@ namespace Erikduss
             ageUpScript = newageUpControl.GetNode<AgeUpInfoToggler>(newageUpControl.GetPath()); ;
 
             //also set the ability
-            ageAbilityControl.QueueFree();
+            if (currentlyActiveAgeAbilityControl != null)
+            {
+                currentlyActiveAgeAbilityControl.QueueFree();
+            }
 
-            Control newageAbilityControl = (Control)age2AbilityPrefab.Instantiate();
+            Control newageAbilityControl;
+
+            switch (newAge)
+            {
+                case Ages.AGE_02:
+                    newageAbilityControl = (Control)age2AbilityPrefab.Instantiate();
+                    break;
+                case Ages.AGE_03:
+                    newageAbilityControl = (Control)age3AbilityPrefab.Instantiate();
+                    break;
+                case Ages.AGE_04:
+                    newageAbilityControl = (Control)age4AbilityPrefab.Instantiate();
+                    break;
+                default:
+                    newageAbilityControl = null;
+                    break;
+            }
+
             ageAbilityControlParent.AddChild(newageAbilityControl);
 
             currentlyActiveAgeAbilityControl = newageAbilityControl;

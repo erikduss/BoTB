@@ -25,6 +25,8 @@ namespace Erikduss
         public PackedScene tankBuffEffect = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/TankBuffEffect.tscn");
 
         public PackedScene battleMageAge1Projectile = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/BattlemageAge1Projectile.tscn");
+        public PackedScene battleMageAge2Projectile = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/BattlemageAge2Projectile.tscn");
+        public PackedScene battleMageAge3Projectile = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/BattlemageAge3Projectile.tscn");
         public PackedScene battleMageFireball = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/BattlemageFireball.tscn");
 
         public PackedScene healingEffect = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Characters/Effets_And_Projectiles/HealingEffect.tscn");
@@ -437,7 +439,24 @@ namespace Erikduss
         {
             BattlemageAge1ProjectilePhysics instantiatedProjectile;
 
-            instantiatedProjectile = (BattlemageAge1ProjectilePhysics)battleMageAge1Projectile.Instantiate();
+            switch (unitOwner.unitCreatedAge)
+            {
+                case Enums.Ages.AGE_01:
+                        instantiatedProjectile = (BattlemageAge1ProjectilePhysics)battleMageAge1Projectile.Instantiate();
+                    break;
+                case Enums.Ages.AGE_02:
+                        instantiatedProjectile = (BattlemageAge1ProjectilePhysics)battleMageAge2Projectile.Instantiate();
+                    break;
+                case Enums.Ages.AGE_03:
+                        instantiatedProjectile = (BattlemageAge1ProjectilePhysics)battleMageAge3Projectile.Instantiate();
+                    break;
+                case Enums.Ages.AGE_04:
+                        instantiatedProjectile = (BattlemageAge1ProjectilePhysics)battleMageAge3Projectile.Instantiate();
+                    break;
+                default:
+                        instantiatedProjectile = null;
+                    break;
+            }
 
             int owner = unitOwner.characterOwner == Enums.TeamOwner.TEAM_01 ? 1 : 2;
 

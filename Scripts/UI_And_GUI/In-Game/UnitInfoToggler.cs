@@ -693,6 +693,232 @@ namespace Erikduss
                             break;
                     }
                     break;
+                case Enums.Ages.AGE_03:
+                    switch (thisUnitType)
+                    {
+                        case Enums.UnitTypes.Warrior:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultWarrior = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Warrior.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultWarrior.unitCost;
+                                unitHealth = defaultWarrior.unitHealth;
+                                unitArmour = defaultWarrior.unitArmour;
+                                unitAttack = defaultWarrior.unitAttack;
+
+                                unitDescription = defaultWarrior.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Assassin:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_AssassinSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultAssassin = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Assassin.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultAssassin.unitCost;
+                                unitHealth = defaultAssassin.unitHealth;
+                                unitArmour = defaultAssassin.unitArmour;
+                                unitAttack = defaultAssassin.unitAttack;
+
+                                unitDescription = defaultAssassin.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Enforcer:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultEnforcer = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Enforcer.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultEnforcer.unitCost;
+                                unitHealth = defaultEnforcer.unitHealth;
+                                unitArmour = defaultEnforcer.unitArmour;
+                                unitAttack = defaultEnforcer.unitAttack;
+
+                                unitDescription = defaultEnforcer.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Tank:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultTank = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Tank.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultTank.unitCost;
+                                unitHealth = defaultTank.unitHealth;
+                                unitArmour = defaultTank.unitArmour;
+                                unitAttack = defaultTank.unitAttack;
+
+                                unitDescription = defaultTank.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Battlemage:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultBattlemage = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Battlemage.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultBattlemage.unitCost;
+                                unitHealth = defaultBattlemage.unitHealth;
+                                unitArmour = defaultBattlemage.unitArmour;
+                                unitAttack = defaultBattlemage.unitAttack;
+
+                                unitDescription = defaultBattlemage.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Mass_Healer:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_MassHealerSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultMassHealer = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Mass_Healer.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultMassHealer.unitCost;
+                                unitHealth = defaultMassHealer.unitHealth;
+                                unitArmour = defaultMassHealer.unitArmour;
+                                unitAttack = defaultMassHealer.unitAttack;
+
+                                unitDescription = defaultMassHealer.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Ranger:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_RangerSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultRanger = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Ranger.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultRanger.unitCost;
+                                unitHealth = defaultRanger.unitHealth;
+                                unitArmour = defaultRanger.unitArmour;
+                                unitAttack = defaultRanger.unitAttack;
+
+                                unitDescription = defaultRanger.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Archdruid:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_ArchdruidSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultArchdruid = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Archdruid.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultArchdruid.unitCost;
+                                unitHealth = defaultArchdruid.unitHealth;
+                                unitArmour = defaultArchdruid.unitArmour;
+                                unitAttack = defaultArchdruid.unitAttack;
+
+                                unitDescription = defaultArchdruid.unitDescription;
+                            }
+                            break;
+                        case Enums.UnitTypes.Shaman:
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_ShamanSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultShaman = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Shaman.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultShaman.unitCost;
+                                unitHealth = defaultShaman.unitHealth;
+                                unitArmour = defaultShaman.unitArmour;
+                                unitAttack = defaultShaman.unitAttack;
+
+                                unitDescription = defaultShaman.unitDescription;
+                            }
+                            break;
+                        default:
+                            GD.PrintErr("UNIT TYPE NOT IMPLEMENTED: UnitInfoToggler.cs");
+                            if (GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.useCustomVariables)
+                            {
+                                unitCost = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitCost;
+                                unitHealth = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitHealth;
+                                unitArmour = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitArmour;
+                                unitAttack = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitAttack;
+
+                                unitDescription = GameSettingsLoader.Instance.unitSettingsManager.Age03_WarriorSettingsConfig.unitDescription;
+                            }
+                            else
+                            {
+                                UnitSettingsConfig defaultWarrior = UnitsDefaultValues.defaultUnitValuesDictionary.Where(a => a.Key == (Enums.Ages.AGE_03.ToString() + "_" + Enums.UnitTypes.Warrior.ToString())).FirstOrDefault().Value;
+
+                                unitCost = defaultWarrior.unitCost;
+                                unitHealth = defaultWarrior.unitHealth;
+                                unitArmour = defaultWarrior.unitArmour;
+                                unitAttack = defaultWarrior.unitAttack;
+
+                                unitDescription = defaultWarrior.unitDescription;
+                            }
+                            break;
+                    }
+                    break;
                 default:
                     break;
             }
