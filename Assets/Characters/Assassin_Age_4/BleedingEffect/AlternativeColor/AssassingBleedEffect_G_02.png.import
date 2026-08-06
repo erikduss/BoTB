@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cdyouqfaqwwkb"
-path="res://.godot/imported/AssassingBleedEffect_G_02.png-4b74d8a5b494d06e5928719664230c4b.ctex"
+path="res://.godot/imported/AssassingBleedEffect_G_02.png-ccede940a07765a633d01159749ea09d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Assassin_Age_3/BleedingEffect/AlternativeColor/AssassingBleedEffect_G_02.png"
-dest_files=["res://.godot/imported/AssassingBleedEffect_G_02.png-4b74d8a5b494d06e5928719664230c4b.ctex"]
+source_file="res://Assets/Characters/Assassin_Age_4/BleedingEffect/AlternativeColor/AssassingBleedEffect_G_02.png"
+dest_files=["res://.godot/imported/AssassingBleedEffect_G_02.png-ccede940a07765a633d01159749ea09d.ctex"]
 
 [params]
 

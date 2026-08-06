@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2t8t8pfd6brw"
-path="res://.godot/imported/Shaman_Age_1_Projectile_Frame1_Alt.png-c08ad9ffabc83b744aa8a0e4fed89974.ctex"
+path="res://.godot/imported/Shaman_Age_1_Projectile_Frame1_Alt.png-ce21f27b2cbf78d3faa13b4d1d711cab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Shaman_Age_3/Projectile/Shaman_Age_1_Projectile_Frame1_Alt.png"
-dest_files=["res://.godot/imported/Shaman_Age_1_Projectile_Frame1_Alt.png-c08ad9ffabc83b744aa8a0e4fed89974.ctex"]
+source_file="res://Assets/Characters/Shaman_Age_4/Projectile/Shaman_Age_1_Projectile_Frame1_Alt.png"
+dest_files=["res://.godot/imported/Shaman_Age_1_Projectile_Frame1_Alt.png-ce21f27b2cbf78d3faa13b4d1d711cab.ctex"]
 
 [params]
 

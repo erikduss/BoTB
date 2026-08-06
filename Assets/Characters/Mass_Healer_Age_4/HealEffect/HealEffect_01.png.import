@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4rvk2ifn52qx"
-path="res://.godot/imported/HealEffect_01.png-75f7d1f2231ed0129cdc936de4e8bf70.ctex"
+path="res://.godot/imported/HealEffect_01.png-e9302365b7aad29e3c1d9349812fc83b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Mass_Healer_Age_3/HealEffect/HealEffect_01.png"
-dest_files=["res://.godot/imported/HealEffect_01.png-75f7d1f2231ed0129cdc936de4e8bf70.ctex"]
+source_file="res://Assets/Characters/Mass_Healer_Age_4/HealEffect/HealEffect_01.png"
+dest_files=["res://.godot/imported/HealEffect_01.png-e9302365b7aad29e3c1d9349812fc83b.ctex"]
 
 [params]
 

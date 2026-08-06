@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmrgyyqrw6t1a"
-path="res://.godot/imported/TankBuffEffect_01.png-28389fb72b8693ec419429cc08254fca.ctex"
+path="res://.godot/imported/TankBuffEffect_01.png-6cd82b847f1c203b7d91c9acc2f399eb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Characters/Tank_Age_3/BuffEffect/TankBuffEffect_01.png"
-dest_files=["res://.godot/imported/TankBuffEffect_01.png-28389fb72b8693ec419429cc08254fca.ctex"]
+source_file="res://Assets/Characters/Tank_Age_4/BuffEffect/TankBuffEffect_01.png"
+dest_files=["res://.godot/imported/TankBuffEffect_01.png-6cd82b847f1c203b7d91c9acc2f399eb.ctex"]
 
 [params]
 
