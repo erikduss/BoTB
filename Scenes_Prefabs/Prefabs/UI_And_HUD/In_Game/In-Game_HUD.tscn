@@ -11,10 +11,10 @@
 [ext_resource type="PackedScene" uid="uid://crdubskge1j78" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age01/Tank_buy_button.tscn" id="9_0cs4e"]
 [ext_resource type="PackedScene" uid="uid://di8lr2d0t3ntr" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/UnitBuyButtons/In-Use/Age01/Archdruid_buy_button.tscn" id="10_d11oe"]
 [ext_resource type="PackedScene" uid="uid://cbqhmcq7vjpxa" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/shop_refresh_button.tscn" id="11_ovqk1"]
-[ext_resource type="BitMap" uid="uid://esd2jqs3o7y4" path="res://Assets/UI/Ingame_UI/UnitButtons/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png" id="12_yp65u"]
 [ext_resource type="PackedScene" uid="uid://bdafram0ww6ol" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/powerup_refresh_button.tscn" id="13_5yawq"]
 [ext_resource type="PackedScene" uid="uid://b8bxjggric8q3" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age01_upgrade_button.tscn" id="15_yfhd6"]
 [ext_resource type="PackedScene" uid="uid://drd6t22hn0wvm" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age01_ability_button.tscn" id="16_yjnc7"]
+[ext_resource type="BitMap" uid="uid://6h640ilkj0gm" path="res://Assets/UI/Ingame_UI/UnitButtons/Age_01/SimpleSoldier/BuySimpleSoldierButton_ClickMask.png" id="17_ovqk1"]
 [ext_resource type="PackedScene" uid="uid://dp281h3baucsq" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/Charms/ValeriaCharityCharm.tscn" id="18_ovqk1"]
 [ext_resource type="Texture2D" uid="uid://bhavacday4phc" path="res://Assets/UI/Ingame_UI/pauseButton_Default.png" id="18_uchjm"]
 [ext_resource type="Texture2D" uid="uid://boi3w66ew64v6" path="res://Assets/UI/Ingame_UI/pauseButton_Hover.png" id="19_n2dlf"]
@@ -126,6 +126,7 @@ layout_mode = 2
 
 [node name="PowerUpRefreshButton" parent="Player_Control_HUD/Currency&UnitShop/HBoxContainer" unique_id=918170841 instance=ExtResource("13_5yawq")]
 layout_mode = 2
+texture_click_mask = null
 
 [node name="AgeUpgrade" type="MarginContainer" parent="Player_Control_HUD" unique_id=998349358]
 layout_mode = 0
@@ -167,7 +168,7 @@ focus_neighbor_top = NodePath("../AgeAbility/AgeAbilityContainer/AgeAbilityButto
 focus_neighbor_bottom = NodePath("../AgeUpgrade/AgeUpgradeContainer/AgeUpgradeButton")
 texture_normal = ExtResource("18_uchjm")
 texture_hover = ExtResource("19_n2dlf")
-texture_click_mask = ExtResource("12_yp65u")
+texture_click_mask = ExtResource("17_ovqk1")
 
 [node name="ValeriaCharityCharm" parent="Player_Control_HUD" unique_id=1377556380 instance=ExtResource("18_ovqk1")]
 layout_mode = 0

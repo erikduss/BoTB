@@ -93,7 +93,7 @@ namespace Erikduss
         public PackedScene age3AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
         public PackedScene age4AgeUpPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeUpgradeButtons/age02_upgrade_button.tscn");
         public PackedScene age2AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
-        public PackedScene age3AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
+        public PackedScene age3AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age03_ability_button.tscn");
         public PackedScene age4AbilityPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/UI_And_HUD/In_Game/AgeAbilityButtons/age02_ability_button.tscn");
 
         // Called when the node enters the scene tree for the first time.
