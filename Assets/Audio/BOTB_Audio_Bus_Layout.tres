@@ -1,6 +1,25 @@
 [gd_resource type="AudioBusLayout" format=3 uid="uid://db020m2himdaw"]
 
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_sksx6"]
+resource_name = "Distortion"
+drive = 0.3
+
+[sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_sksx6"]
+resource_name = "NotchFilter"
+resonance = 1.0
+
+[sub_resource type="AudioEffectDistortion" id="AudioEffectDistortion_of4p5"]
+resource_name = "Distortion"
+drive = 0.33
+
+[sub_resource type="AudioEffectNotchFilter" id="AudioEffectNotchFilter_of4p5"]
+resource_name = "NotchFilter"
+
 [resource]
+bus/0/effect/0/effect = SubResource("AudioEffectDistortion_sksx6")
+bus/0/effect/0/enabled = false
+bus/0/effect/1/effect = SubResource("AudioEffectNotchFilter_sksx6")
+bus/0/effect/1/enabled = false
 bus/1/name = &"Music"
 bus/1/solo = true
 bus/1/mute = false
@@ -13,3 +32,7 @@ bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/2/effect/0/effect = SubResource("AudioEffectDistortion_of4p5")
+bus/2/effect/0/enabled = true
+bus/2/effect/1/effect = SubResource("AudioEffectNotchFilter_of4p5")
+bus/2/effect/1/enabled = true

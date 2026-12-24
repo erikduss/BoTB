@@ -1,10 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bu6ivnqktjcap"]
+[gd_scene format=3 uid="uid://bu6ivnqktjcap"]
 
 [ext_resource type="PackedScene" uid="uid://vkc7ljb7gne4" path="res://Scenes_Prefabs/Prefabs/UI_And_HUD/Titlescreen/TitleScreen_UI.tscn" id="1_fy65g"]
 
-[node name="Node2D" type="Node2D"]
+[node name="Node2D" type="Node2D" unique_id=1431814029]
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2022237109]
 anchor_mode = 0
 
-[node name="TitleScreenUi" parent="Camera2D" instance=ExtResource("1_fy65g")]
+[node name="TitleScreenUi" parent="Camera2D" unique_id=1163387362 instance=ExtResource("1_fy65g")]
