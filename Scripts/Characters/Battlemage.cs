@@ -34,6 +34,9 @@ namespace Erikduss
                 case Enums.Ages.AGE_03:
                     loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age03_BattlemageSettingsConfig;
                     break;
+                case Enums.Ages.AGE_04:
+                    throw new NotImplementedException();
+                    break;
                 default:
                     loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age01_BattlemageSettingsConfig;
                     break;

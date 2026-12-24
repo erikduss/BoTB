@@ -28,6 +28,9 @@ public partial class Enforcer : BaseCharacter
             case Enums.Ages.AGE_03:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age03_EnforcerSettingsConfig;
                 break;
+            case Enums.Ages.AGE_04:
+                throw new NotImplementedException();
+                break;
             default:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age01_EnforcerSettingsConfig;
                 break;

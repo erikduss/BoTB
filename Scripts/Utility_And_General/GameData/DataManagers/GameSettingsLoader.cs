@@ -321,6 +321,32 @@ namespace Erikduss
             await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
             unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Archdruid, Enums.Ages.AGE_02);
             #endregion
+
+            #region Age 03
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Warrior, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Assassin, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Ranger, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Battlemage, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Tank, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Mass_Healer, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Enforcer, Enums.Ages.AGE_03);
+
+            await ToSignal(GetTree().CreateTimer(0.01f), "timeout");
+            unitSettingsManager.LoadUnitSettings(Enums.UnitTypes.Archdruid, Enums.Ages.AGE_03);
+            #endregion
         }
 
         // Called every frame. 'delta' is the elapsed time since the previous frame.

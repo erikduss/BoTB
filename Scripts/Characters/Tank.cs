@@ -28,6 +28,9 @@ public partial class Tank : BaseCharacter
             case Enums.Ages.AGE_03:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age03_TankSettingsConfig;
                 break;
+            case Enums.Ages.AGE_04:
+                throw new NotImplementedException();
+                break;
             default:
                 loadedUnitSettings = GameSettingsLoader.Instance.unitSettingsManager.Age01_TankSettingsConfig;
                 break;

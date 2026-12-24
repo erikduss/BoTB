@@ -233,7 +233,11 @@ namespace Erikduss
                             break;
                     }
                     break;
+                case Enums.Ages.AGE_04:
+                    throw new NotImplementedException();
+                    break;
                 default:
+                    throw new NotImplementedException();
                     break;
             }
         }

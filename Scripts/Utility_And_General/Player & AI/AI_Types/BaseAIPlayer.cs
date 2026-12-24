@@ -194,7 +194,12 @@ namespace Erikduss
 
             if (!GameManager.Instance.SpendPlayerCurrency(GameManager.Instance.player02Script.playerCurrentAgeUpCost, Enums.TeamOwner.TEAM_02)) return;
 
-            currentAgeOfPlayer = Ages.AGE_02;
+            if(currentAgeOfPlayer == Ages.AGE_01)
+                currentAgeOfPlayer = Ages.AGE_02;
+            else if (currentAgeOfPlayer == Ages.AGE_02)
+                currentAgeOfPlayer = Ages.AGE_03;
+            else if (currentAgeOfPlayer == Ages.AGE_03)
+                currentAgeOfPlayer = Ages.AGE_04;
 
             RefreshUnitShop(false);
         }
@@ -287,7 +292,8 @@ namespace Erikduss
 
             int differenceInUnits = amountOfAliveUnitsTeam1 - amountOfAliveUnitsTeam2;
 
-            if (differenceInUnits > -minimumAmountOfUnitDifferenctRequiredToSaveCurrency || currentAgeOfPlayer == Enums.Ages.AGE_02) //we have 2 more units than the player. We can save up some money.
+            //if we are the highest age we dont really need to save up.
+            if (differenceInUnits > -minimumAmountOfUnitDifferenctRequiredToSaveCurrency || currentAgeOfPlayer == Enums.Ages.AGE_04) //we have 2 more units than the player. We can save up some money.
             {
                 //we hit the roll
                 if (randRefreshRoll <= refreshChance)

@@ -525,7 +525,12 @@ namespace Erikduss
                 GD.Print("Player 2 didnt have enough, is their currency already recuded?");
             }
 
-            player02Script.currentAgeOfPlayer = Ages.AGE_02;
+            if (player02Script.currentAgeOfPlayer == Ages.AGE_01)
+                player02Script.currentAgeOfPlayer = Ages.AGE_02;
+            else if (player02Script.currentAgeOfPlayer == Ages.AGE_02)
+                player02Script.currentAgeOfPlayer = Ages.AGE_03;
+            else if (player02Script.currentAgeOfPlayer == Ages.AGE_03)
+                player02Script.currentAgeOfPlayer = Ages.AGE_04;
 
             //confirm tho the other player that they leveled up their age.
             int otherClient = MultiplayerManager.Instance.playersInLobby.Where(a => a != GDSync.GetClientID()).First();

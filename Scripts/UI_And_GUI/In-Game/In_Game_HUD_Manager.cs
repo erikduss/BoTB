@@ -159,7 +159,7 @@ namespace Erikduss
                 availableUnitsBuyButtons.Add(age02_archdruidBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age02_shamanBuyButtonPrefab);
             }
-            else
+            else if(age == Ages.AGE_03)
             {
                 GD.Print("Loading age 3 buttons");
                 availableUnitsBuyButtons.Add(age03_warriorBuyButtonPrefab);
@@ -172,6 +172,12 @@ namespace Erikduss
                 availableUnitsBuyButtons.Add(age03_archdruidBuyButtonPrefab);
                 availableUnitsBuyButtons.Add(age03_shamanBuyButtonPrefab);
             }
+            else if (age == Ages.AGE_04)
+            {
+                throw new NotImplementedException();
+            }
+            else
+                throw new NotImplementedException();
         }
 
 		// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -331,9 +337,17 @@ namespace Erikduss
                     {
                         EffectsAndProjectilesSpawner.Instance.SpawnMeteorsAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
                     }
-                    else 
+                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_02)
                     {
                         EffectsAndProjectilesSpawner.Instance.SpawnArrowRainAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
+                    }
+                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
+                    {
+                        throw new NotImplementedException();
+                    }
+                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_04)
+                    {
+                        throw new NotImplementedException();
                     }
                 }
                 else
@@ -349,9 +363,17 @@ namespace Erikduss
                 {
                     EffectsAndProjectilesSpawner.Instance.SpawnMeteorsAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
                 }
-                else
+                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
                 {
                     EffectsAndProjectilesSpawner.Instance.SpawnArrowRainAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
+                }
+                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
+                {
+                    throw new NotImplementedException();
+                }
+                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_04)
+                {
+                    throw new NotImplementedException();
                 }
             }
                 
