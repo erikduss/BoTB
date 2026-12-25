@@ -20,8 +20,8 @@ namespace Erikduss
         public GameUserOptionsManager gameUserOptionsManager = new GameUserOptionsManager();
 
         //Game loop Statics
-        public static int age1UpgradeToAge2Cost = 25; //250
-        public static int age2UpgradeToAge3Cost = 50; //500
+        public static int age1UpgradeToAge2Cost = 250; //250
+        public static int age2UpgradeToAge3Cost = 500; //500
         public static int age3UpgradeToAge4Cost = 1000; //1000
         public static int homeBaseMaxHealthValue = 1000;
 
@@ -36,6 +36,14 @@ namespace Erikduss
         //base costs, this gets multiplied by the age. So for example: age 2 = 4 and 2, age 3 = 6 and 3.
         public int ageUpReductionDeathEnemy = 2;
         public int ageUpReductionDeathOwn = 1;
+
+        //Age ability variables
+        public static int age01MeteorImpaceDamage = 30;
+        public static int age02ArrowImpaceDamage = 15;
+        public static int age03BombImpaceDamage = 60;
+        public static int baseAmountOfMeteorsToSpawn = 10; 
+        public static int baseAmountOfArrowsToSpawn = 100;
+        public static int baseAmountOfBombsToSpawn = 4; 
 
         //Power ups
         public static int progressNeededToUnlockPower = 1000;

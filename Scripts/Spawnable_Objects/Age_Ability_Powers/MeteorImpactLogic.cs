@@ -28,7 +28,7 @@ namespace Erikduss
 
             if (enemyChar != null)
             {
-                enemyChar.TakeDamage(30);
+                enemyChar.TakeDamage(GameSettingsLoader.age01MeteorImpaceDamage);
             }
         }
     }

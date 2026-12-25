@@ -330,53 +330,34 @@ namespace Erikduss
             if (GameManager.Instance.isMultiplayerMatch)
             {
                 if (GameManager.Instance.isHostOfMultiplayerMatch)
-                {
-                    GameManager.Instance.ResetPlayerAbilityCooldown(GameManager.Instance.clientTeamOwner);
-
-                    if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_01)
-                    {
-                        EffectsAndProjectilesSpawner.Instance.SpawnMeteorsAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
-                    }
-                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_02)
-                    {
-                        EffectsAndProjectilesSpawner.Instance.SpawnArrowRainAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
-                    }
-                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
-                    {
-                        throw new NotImplementedException();
-                    }
-                    else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_04)
-                    {
-                        throw new NotImplementedException();
-                    }
-                }
+                    ExectuteAgeAbility(playerToCheck);
                 else
-                {
                     GDSync.CallFuncOn(GDSync.GetHost(), new Callable(GameManager.Instance, "ProcessExecuteAbilityRequestPlayer2"), [true]);
-                }
             }
             else
-            {
-                GameManager.Instance.ResetPlayerAbilityCooldown(GameManager.Instance.clientTeamOwner);
+                ExectuteAgeAbility(playerToCheck);
 
-                if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_01)
-                {
+        }
+
+        private void ExectuteAgeAbility(BasePlayer playerToExecuteFor)
+        {
+            GameManager.Instance.ResetPlayerAbilityCooldown(GameManager.Instance.clientTeamOwner);
+
+            switch (playerToExecuteFor.currentAgeOfPlayer)
+            {
+                case Ages.AGE_01:
                     EffectsAndProjectilesSpawner.Instance.SpawnMeteorsAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
-                }
-                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
-                {
+                    break;
+                case Ages.AGE_02:
                     EffectsAndProjectilesSpawner.Instance.SpawnArrowRainAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
-                }
-                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_03)
-                {
+                    break;
+                case Ages.AGE_03:
+                    EffectsAndProjectilesSpawner.Instance.SpawnBombsAgeAbilityProjectiles(GameManager.Instance.clientTeamOwner);
+                    break;
+                case Ages.AGE_04:
                     throw new NotImplementedException();
-                }
-                else if (GameManager.Instance.player01Script.currentAgeOfPlayer == Ages.AGE_04)
-                {
-                    throw new NotImplementedException();
-                }
+                    break;
             }
-                
         }
 
         public void RefreshPowerUp(bool spendRerollToken = true)

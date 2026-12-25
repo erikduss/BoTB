@@ -40,9 +40,6 @@ namespace Erikduss
         #endregion
 
         #region Age Abilities And Effects
-
-        public int baseAmountOfMeteorsToSpawn = 10; //this will be loaded in elsewere.
-        public int baseAmountOfArrowsToSpawn = 100; //this will be loaded in elsewere.
         public int team01AbilityEmpowerAmount = 0;
         public int team02AbilityEmpowerAmount = 0;
 
@@ -50,6 +47,9 @@ namespace Erikduss
         public PackedScene meteorImpactObjectPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Spawnable_Objects/Age01_Ability_Meteors/Age01_Meteor_Impact.tscn");
 
         public PackedScene arrowRainAbilyObjectPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Spawnable_Objects/ArrowRainProjectile.tscn");
+
+        public PackedScene bombAbilyObjectPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Spawnable_Objects/Age03_Ability_Bombs/basic_Bomb.tscn");
+        public PackedScene bombImpactObjectPrefab = GD.Load<PackedScene>("res://Scenes_Prefabs/Prefabs/Spawnable_Objects/Age03_Ability_Bombs/Age03_Bomb_Impact.tscn");
         #endregion
 
         private int lastUsedVisualEffectID = 0;
@@ -630,10 +630,50 @@ namespace Erikduss
             lastUsedVisualEffectID++;
         }
 
+        public void SpawnBombsAgeAbilityProjectiles(Enums.TeamOwner bombOwner)
+        {
+            //set it to the correct one for the team.
+            int currentAmountOfBombsToSpawn = GameSettingsLoader.baseAmountOfBombsToSpawn + ((bombOwner == Enums.TeamOwner.TEAM_01 ? team01AbilityEmpowerAmount : team02AbilityEmpowerAmount));
+
+            GameManager.Instance.UpdatePlayerPowerUpProgress(bombOwner, GameSettingsLoader.powerUpProgressAmountAbilityUsed);
+
+            for (int i = 0; i < currentAmountOfBombsToSpawn; i++)
+            {
+                IndividualBombLogic instantiatedBomb;
+
+                instantiatedBomb = (IndividualBombLogic)bombAbilyObjectPrefab.Instantiate();
+
+                instantiatedBomb.bombOwner = bombOwner;
+
+                //instantiate location, velocity, etc.
+
+                //if the meteor goes straight down, it can be between: 0 and 1920
+
+                float randXValue = (float)(GD.Randi() % (1720));
+                float randYValue = (float)(GD.Randi() % (1000));
+                randYValue -= 500;
+
+                randXValue += 100; //we make sure the bomb can spawn between 300 and 1620. (300 from each edge)
+
+                Vector2 spawnPosition = new Vector2(randXValue, randYValue);
+
+                instantiatedBomb.GlobalPosition = spawnPosition;
+
+                if (GameManager.Instance.isMultiplayerMatch)
+                {
+                    int owner = bombOwner == Enums.TeamOwner.TEAM_01 ? 1 : 2;
+                    int otherClientID = MultiplayerManager.Instance.playersInLobby.Where(a => a != GDSync.GetHost()).First();
+                    GDSync.CallFuncOn(otherClientID, new Callable(this, "SpawnClientBombsAgeAbilityProjectiles"), [owner, spawnPosition]);
+                }
+
+                this.AddChild(instantiatedBomb);
+            }
+        }
+
         public void SpawnArrowRainAgeAbilityProjectiles(Enums.TeamOwner arrowRainOwner)
         {
             //set it to the correct one for the team.
-            int currentAmountOfArrowsToSpawn = baseAmountOfArrowsToSpawn + ((arrowRainOwner == Enums.TeamOwner.TEAM_01 ? team01AbilityEmpowerAmount : team02AbilityEmpowerAmount) * 10);
+            int currentAmountOfArrowsToSpawn = GameSettingsLoader.baseAmountOfArrowsToSpawn + ((arrowRainOwner == Enums.TeamOwner.TEAM_01 ? team01AbilityEmpowerAmount : team02AbilityEmpowerAmount) * 10);
 
             GameManager.Instance.UpdatePlayerPowerUpProgress(arrowRainOwner, GameSettingsLoader.powerUpProgressAmountAbilityUsed);
 
@@ -682,7 +722,7 @@ namespace Erikduss
         public void SpawnMeteorsAgeAbilityProjectiles(Enums.TeamOwner meteorShowerOwner)
         {
             //set it to the correct one for the team.
-            int currentAmountOfMeteorsToSpawn = baseAmountOfMeteorsToSpawn + (meteorShowerOwner == Enums.TeamOwner.TEAM_01 ? team01AbilityEmpowerAmount : team02AbilityEmpowerAmount);
+            int currentAmountOfMeteorsToSpawn = GameSettingsLoader.baseAmountOfMeteorsToSpawn + (meteorShowerOwner == Enums.TeamOwner.TEAM_01 ? team01AbilityEmpowerAmount : team02AbilityEmpowerAmount);
 
             GameManager.Instance.UpdatePlayerPowerUpProgress(meteorShowerOwner, GameSettingsLoader.powerUpProgressAmountAbilityUsed);
 
@@ -766,6 +806,23 @@ namespace Erikduss
                 //}
                 #endregion
             }
+        }
+
+        public void SpawnBombImpactAtPosition(Vector2 impactPosition, Enums.TeamOwner bombOwner)
+        {
+            //we dont need to multiplayer instantiate this because this does not need to move anywhere. 
+            //And multiplayer instatiation was causing issues due to the call deferred requirement.
+
+            BombImpactLogic instantiatedBombImpact;
+
+            instantiatedBombImpact = (BombImpactLogic)bombImpactObjectPrefab.Instantiate();
+
+            instantiatedBombImpact.bombImpactOwner = bombOwner;
+            instantiatedBombImpact.GlobalPosition = impactPosition;
+
+            CallDeferred("add_child", instantiatedBombImpact);
+
+            //this.AddChild(instantiatedMeteorImpact);
         }
 
         public void SpawnMeteorImpactAtPosition(Vector2 impactPosition, Enums.TeamOwner meteorOwner)

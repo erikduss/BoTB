@@ -54,7 +54,7 @@ offset_top = 30.0
 offset_right = 439.0
 offset_bottom = 155.0
 scale = Vector2(0.5, 0.5)
-text = "ARROW_RAIN"
+text = "BOMBS"
 label_settings = SubResource("LabelSettings_ga6tc")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -87,7 +87,7 @@ scale = Vector2(0.5, 0.5)
 [node name="AbilityDescription" type="Label" parent="AbilityUpgradeInfo/BoxContainer" unique_id=943678588]
 custom_minimum_size = Vector2(410, 200)
 layout_mode = 2
-text = "ARROW_RAIN_DESCRIPTION"
+text = "BOMBS_DESCRIPTION"
 label_settings = SubResource("LabelSettings_bj01e")
 horizontal_alignment = 1
 autowrap_mode = 3

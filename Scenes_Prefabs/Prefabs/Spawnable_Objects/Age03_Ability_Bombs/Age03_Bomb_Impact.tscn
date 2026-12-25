@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://csofi40pa567n"]
+
+[ext_resource type="Script" uid="uid://cd1cp6tbmgegy" path="res://Scripts/Spawnable_Objects/Age_Ability_Powers/BombImpactLogic.cs" id="1_mw2yx"]
+[ext_resource type="Texture2D" uid="uid://bfgxo2dwk2x53" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_1.png" id="2_mw2yx"]
+[ext_resource type="Texture2D" uid="uid://hjh7kn8fykr7" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_2.png" id="3_u282s"]
+[ext_resource type="Texture2D" uid="uid://bd1belm4yjo87" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_3.png" id="4_s3jk7"]
+[ext_resource type="Texture2D" uid="uid://d20ucukfgbdbx" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_4.png" id="5_e0n5b"]
+[ext_resource type="Texture2D" uid="uid://bx5cs2n8kl8se" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_5.png" id="6_dj1py"]
+[ext_resource type="Texture2D" uid="uid://glbyc2mt7li8" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_6.png" id="7_y5a66"]
+[ext_resource type="Texture2D" uid="uid://mmev7jvlnu1v" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_7.png" id="8_qdaah"]
+[ext_resource type="Texture2D" uid="uid://bpyaqmixs5c4j" path="res://Assets/Age_Abilities/Bombs/Impact/Bomb_Impact_Anim_8.png" id="9_sbbmm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qccb5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_mw2yx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u282s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s3jk7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_e0n5b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dj1py")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_y5a66")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qdaah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_sbbmm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p3642"]
+size = Vector2(45, 49)
+
+[node name="Age03BombImpact" type="Node2D" unique_id=976777188]
+script = ExtResource("1_mw2yx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=986720176]
+position = Vector2(0, -184)
+sprite_frames = SubResource("SpriteFrames_qccb5")
+autoplay = "default"
+frame_progress = 0.7196552
+
+[node name="Area2D" type="Area2D" parent="." unique_id=181343537]
+collision_layer = 16
+collision_mask = 6
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1178458154]
+position = Vector2(0, -100)
+scale = Vector2(6, 6)
+shape = SubResource("RectangleShape2D_p3642")
+
+[connection signal="body_entered" from="Area2D" to="." method="OnCollisionEnter"]

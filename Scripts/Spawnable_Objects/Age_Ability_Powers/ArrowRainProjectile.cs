@@ -47,7 +47,7 @@ namespace Erikduss
 
                 if (GameManager.Instance.isHostOfMultiplayerMatch || !GameManager.Instance.isMultiplayerMatch)
                 {
-                    enemyChar.TakeDamage(15);
+                    enemyChar.TakeDamage(GameSettingsLoader.age02ArrowImpaceDamage);
                 }
             }
             catch
